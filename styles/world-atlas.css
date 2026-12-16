@@ -1,0 +1,47 @@
+#world-atlas-hud {
+    position: fixed;
+    bottom: 18px;
+    right: 320px;
+    background: rgba(18, 16, 24, 0.88);
+    border: 1px solid #8a6d3b;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #f0e1c6;
+    font-family: "Signika", sans-serif;
+    font-size: 13px;
+    z-index: 60;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  #world-atlas-hud .wa-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  
+  #world-atlas-hud .wa-controls {
+    display: flex;
+    gap: 6px;
+  }
+  
+  #world-atlas-hud button {
+    background: #2b2438;
+    border: 1px solid #6e5630;
+    color: #f0e1c6;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+  }
+  
+  #world-atlas-hud button.active {
+    background: #8a6d3b;
+    color: #121018;
+    font-weight: bold;
+  }
+  
