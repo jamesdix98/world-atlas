@@ -18,6 +18,8 @@ const VECTOR_SMOOTH_PASSES = 2;
 const WORLD_ATLAS_WRAP_X = true;
 const WORLD_ATLAS_SCENE = "World";
 
+const SAILING_SPEED_KNOTS = 5;
+
 function shadowFrameLabel(index) {
   const minute =
     ((index % SHADOW_FRAME_COUNT + SHADOW_FRAME_COUNT)
@@ -26,6 +28,674 @@ function shadowFrameLabel(index) {
   return String(Math.floor(minute / 60)).padStart(2, "0") +
     String(minute % 60).padStart(2, "0");
 }
+
+// =====================================================
+// WORLD ATLAS — GEOGRAPHIC RULER
+// =====================================================
+
+const atlasGeoRuler = (() => {
+
+  const SAILING_SPEED_KNOTS = 5;
+  const GOLD = "#efc27b";
+
+  let view = null;
+  let overlay = null;
+  let panel = null;
+  let totalLabel = null;
+  let routeButton = null;
+
+  let points = [];
+  let previewPoint = null;
+  let finished = false;
+  let routeMode = false;
+
+  let press = null;
+  let frame = null;
+
+  function getWorldPoint(event) {
+    const rect = view.getBoundingClientRect();
+    const screen = canvas.app.renderer.screen;
+
+    return canvas.stage.toLocal(new PIXI.Point(
+      (event.clientX - rect.left) * screen.width / rect.width,
+      (event.clientY - rect.top) * screen.height / rect.height
+    ));
+  }
+
+  function getScreenPoint(point) {
+    const rect = view.getBoundingClientRect();
+    const screen = canvas.app.renderer.screen;
+
+    const p = canvas.stage.toGlobal(
+      new PIXI.Point(point.x, point.y)
+    );
+
+    return {
+      x: rect.left + p.x * rect.width / screen.width,
+      y: rect.top + p.y * rect.height / screen.height
+    };
+  }
+
+  // Follow the shortest horizontal route across the seam.
+  function unwrapPoint(point, previous) {
+    if (!previous) {
+      return { x: point.x, y: point.y };
+    }
+
+    const width = canvas.scene.dimensions.width;
+
+    const dx =
+      (((point.x - previous.x + width / 2) % width
+      + width) % width) - width / 2;
+
+    return {
+      x: previous.x + dx,
+      y: point.y
+    };
+  }
+
+  function makeSVG(tag, attrs, content = "") {
+    const element = document.createElementNS(
+      "http://www.w3.org/2000/svg", tag
+    );
+
+    for (const [key, value] of Object.entries(attrs)) {
+      element.setAttribute(key, value);
+    }
+
+    if (content) element.textContent = content;
+
+    return element;
+  }
+
+  function draw() {
+    if (!overlay || !canvas.ready) return;
+
+    overlay.replaceChildren();
+
+    if (!points.length) {
+      overlay.style.display = "none";
+      totalLabel.textContent = "Tap a starting location";
+      return;
+    }
+
+    overlay.style.display = "block";
+
+    const route = [...points];
+
+    if (previewPoint) {
+      route.push(
+        unwrapPoint(previewPoint, points.at(-1))
+      );
+    }
+
+    const worldWidth = canvas.scene.dimensions.width;
+    const screen = canvas.app.renderer.screen;
+
+    const centre = canvas.stage.toLocal(new PIXI.Point(
+      screen.width / 2,
+      screen.height / 2
+    ));
+
+    const feetPerPixel =
+      canvas.scene.grid.distance / canvas.grid.size;
+
+    const fragment = document.createDocumentFragment();
+
+    let totalFeet = 0;
+
+    function drawWrappedCopies(x, callback) {
+      const nearest = Math.round(
+        (centre.x - x) / worldWidth
+      );
+
+      for (let offset = -1; offset <= 1; offset++) {
+        callback((nearest + offset) * worldWidth);
+      }
+    }
+
+    // Draw each route segment.
+    for (let i = 1; i < route.length; i++) {
+      const a = route[i - 1];
+      const b = route[i];
+
+      const legFeet =
+        Math.hypot(b.x - a.x, b.y - a.y)
+        * feetPerPixel;
+
+      const legNM = legFeet * 0.3048 / 1852;
+
+      totalFeet += legFeet;
+
+      const isPreview =
+        previewPoint && i === route.length - 1;
+
+      drawWrappedCopies((a.x + b.x) / 2, shift => {
+
+        const p1 = getScreenPoint({
+          x: a.x + shift,
+          y: a.y
+        });
+
+        const p2 = getScreenPoint({
+          x: b.x + shift,
+          y: b.y
+        });
+
+        // Skip off-screen segments.
+        if (
+          Math.max(p1.x, p2.x) < 0 ||
+          Math.min(p1.x, p2.x) > window.innerWidth ||
+          Math.max(p1.y, p2.y) < 0 ||
+          Math.min(p1.y, p2.y) > window.innerHeight
+        ) return;
+
+        fragment.appendChild(makeSVG("line", {
+          x1: p1.x,
+          y1: p1.y,
+          x2: p2.x,
+          y2: p2.y,
+          stroke: GOLD,
+          "stroke-width": 2.5,
+          "stroke-dasharray": "7 5",
+          opacity: isPreview ? 0.5 : 1
+        }));
+
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2 - 14;
+
+        const screenLength = Math.hypot(
+          p2.x - p1.x,
+          p2.y - p1.y
+        );
+
+        // Avoid overlapping labels on short legs.
+        if (
+          screenLength > 90 &&
+          mx > 25 &&
+          mx < window.innerWidth - 25 &&
+          my > 20 &&
+          my < window.innerHeight - 20
+        ) {
+          fragment.appendChild(makeSVG("text", {
+            x: mx,
+            y: my,
+            fill: GOLD,
+            stroke: "#171717",
+            "stroke-width": 4,
+            "paint-order": "stroke",
+            "text-anchor": "middle",
+            "font-size": 15,
+            "font-weight": "bold"
+          }, `${legNM.toFixed(2)} nm`));
+        }
+      });
+    }
+
+    // Draw confirmed waypoints.
+    points.forEach((point, index) => {
+
+      drawWrappedCopies(point.x, shift => {
+
+        const p = getScreenPoint({
+          x: point.x + shift,
+          y: point.y
+        });
+
+        if (
+          p.x < -20 ||
+          p.x > window.innerWidth + 20 ||
+          p.y < -20 ||
+          p.y > window.innerHeight + 20
+        ) return;
+
+        fragment.appendChild(makeSVG("circle", {
+          cx: p.x,
+          cy: p.y,
+          r: index === 0 ? 6 : 5,
+          fill: GOLD,
+          stroke: "#38291a",
+          "stroke-width": 1.5
+        }));
+      });
+    });
+
+    overlay.appendChild(fragment);
+
+    const miles = totalFeet / 5280;
+    const km = totalFeet * 0.3048 / 1000;
+    const nauticalMiles = km / 1.852;
+
+    const travelHours =
+      nauticalMiles / SAILING_SPEED_KNOTS;
+
+    const minutes = Math.round(travelHours * 60);
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor((minutes % 1440) / 60);
+    const mins = minutes % 60;
+
+    totalLabel.textContent =
+      `${previewPoint ? "Preview" : "Route"}: ` +
+      `${nauticalMiles.toFixed(2)} nm | ` +
+      `${miles.toFixed(2)} mi | ` +
+      `${km.toFixed(2)} km · ` +
+      `${days}d ${hours}h ${mins}m ` +
+      `@ ${SAILING_SPEED_KNOTS} kn`;
+  }
+
+  function scheduleDraw() {
+    if (!overlay || frame !== null) return;
+
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      draw();
+    });
+  }
+
+  function clear() {
+    points = [];
+    previewPoint = null;
+    finished = false;
+    press = null;
+
+    scheduleDraw();
+  }
+
+  function pointerDown(event) {
+
+    if (!event.isPrimary) {
+      press = null;
+      return;
+    }
+
+    if (event.button !== 0) return;
+
+    press = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      zoom: canvas.stage.scale.x,
+      extend: event.ctrlKey || event.metaKey
+    };
+  }
+
+  function pointerUp(event) {
+    if (!press || press.id !== event.pointerId) return;
+
+    const moved = Math.hypot(
+      event.clientX - press.x,
+      event.clientY - press.y
+    );
+
+    const zoomChanged =
+      press.zoom !== canvas.stage.scale.x;
+
+    const extend =
+      routeMode ||
+      press.extend ||
+      event.ctrlKey ||
+      event.metaKey;
+
+    press = null;
+
+    // Do not mistake panning or zooming for a waypoint.
+    if (moved > 12 || zoomChanged) return;
+
+    const point = getWorldPoint(event);
+
+    if (!points.length || (finished && !extend)) {
+      points = [];
+    }
+
+    points.push(
+      unwrapPoint(point, points.at(-1))
+    );
+
+    previewPoint = null;
+
+    finished = points.length > 1 && !extend;
+
+    scheduleDraw();
+  }
+
+  function pointerMove(event) {
+
+    if (press && press.id === event.pointerId) {
+      if (Math.hypot(
+        event.clientX - press.x,
+        event.clientY - press.y
+      ) > 12) {
+        press = null;
+      }
+    }
+
+    if (event.pointerType !== "mouse") return;
+    if (event.buttons !== 0) return;
+    if (!points.length) return;
+
+    if (
+      finished &&
+      !routeMode &&
+      !event.ctrlKey &&
+      !event.metaKey
+    ) {
+      previewPoint = null;
+    } else {
+      previewPoint = getWorldPoint(event);
+    }
+
+    scheduleDraw();
+  }
+
+  function pointerCancel() {
+    press = null;
+  }
+
+  function keyDown(event) {
+
+    if (event.key !== "Escape") return;
+    if (!points.length) return;
+
+    // Do not interfere with chat or text editing.
+    if (
+      event.target?.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(
+        event.target?.tagName || ""
+      )
+    ) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    clear();
+  }
+
+  function enable() {
+
+    if (view) return;
+    if (canvas.scene?.name !== WORLD_ATLAS_SCENE) return;
+
+    const units = String(
+      canvas.scene.grid.units
+    ).toLowerCase().trim();
+
+    if (!["ft", "feet", "foot"].includes(units)) {
+      ui.notifications.warn(
+        "World Atlas ruler requires a feet-based grid."
+      );
+      return;
+    }
+
+    view = canvas.app.view;
+
+    overlay = document.createElementNS(
+      "http://www.w3.org/2000/svg", "svg"
+    );
+
+    Object.assign(overlay.style, {
+      position: "fixed",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      pointerEvents: "none",
+      zIndex: "1000",
+      display: "none"
+    });
+
+    document.body.appendChild(overlay);
+
+    // Navigation panel, including touch controls.
+    panel = document.createElement("div");
+
+    Object.assign(panel.style, {
+      position: "fixed",
+      top: "85px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      zIndex: "1001",
+      padding: "10px 16px",
+      background: "rgba(22, 20, 24, 0.92)",
+      color: GOLD,
+      border: "1px solid #8e7044",
+      borderRadius: "7px",
+      textAlign: "center",
+      fontSize: "14px",
+      boxShadow: "0 3px 16px #0006"
+    });
+
+    panel.innerHTML = `
+      <div data-atlas-total>
+        Tap a starting location
+      </div>
+
+      <div style="
+        display:flex;
+        justify-content:center;
+        gap:8px;
+        margin-top:7px;
+      ">
+        <button type="button" data-atlas-route>
+          Waypoints: Off
+        </button>
+
+        <button type="button" data-atlas-clear>
+          Clear
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(panel);
+
+    totalLabel = panel.querySelector("[data-atlas-total]");
+    routeButton = panel.querySelector("[data-atlas-route]");
+
+    routeButton.addEventListener("click", () => {
+      routeMode = !routeMode;
+
+      finished = !routeMode && points.length > 1;
+      previewPoint = null;
+
+      routeButton.textContent =
+        `Waypoints: ${routeMode ? "On" : "Off"}`;
+
+      routeButton.style.background =
+        routeMode ? "#8e7044" : "";
+
+      scheduleDraw();
+    });
+
+    panel.querySelector("[data-atlas-clear]")
+      .addEventListener("click", clear);
+
+    view.addEventListener("pointerdown", pointerDown, true);
+    view.addEventListener("pointerup", pointerUp, true);
+    view.addEventListener("pointermove", pointerMove, true);
+    view.addEventListener("pointercancel", pointerCancel, true);
+
+    window.addEventListener("keydown", keyDown, true);
+  }
+
+  function disable() {
+
+    if (view) {
+      view.removeEventListener("pointerdown", pointerDown, true);
+      view.removeEventListener("pointerup", pointerUp, true);
+      view.removeEventListener("pointermove", pointerMove, true);
+      view.removeEventListener("pointercancel", pointerCancel, true);
+    }
+
+    window.removeEventListener("keydown", keyDown, true);
+
+    if (frame !== null) {
+      cancelAnimationFrame(frame);
+    }
+
+    overlay?.remove();
+    panel?.remove();
+
+    view = null;
+    overlay = null;
+    panel = null;
+    totalLabel = null;
+    routeButton = null;
+
+    points = [];
+    previewPoint = null;
+    finished = false;
+    routeMode = false;
+    press = null;
+    frame = null;
+  }
+
+  return {
+    enable,
+    disable,
+    scheduleDraw,
+    clear
+  };
+
+})();
+
+// Update the measurement when panning or zooming
+
+Hooks.on("canvasPan", () => {
+  atlasGeoRuler.scheduleDraw();
+});
+
+Hooks.on("canvasTearDown", () => {
+  atlasGeoRuler.disable();
+});
+
+
+// =====================================================
+// ADD RULER TO THE NATIVE FOUNDRY TOOLBAR
+// =====================================================
+
+Hooks.on("getSceneControlButtons", controls => {
+
+  const tools = controls.tokens?.tools;
+
+  if (!tools) return;
+
+  const originalRuler =
+      tools.ruler ||
+      tools.measure ||
+      Object.values(tools).find(tool =>
+          /ruler|measure/i.test(
+              `${tool.name} ${tool.icon}`
+          )
+      );
+
+  const order = Number.isFinite(originalRuler?.order)
+      ? originalRuler.order + 1
+      : Math.max(
+          0,
+          ...Object.values(tools).map(
+              tool => Number(tool.order) || 0
+          )
+      ) + 1;
+
+  // Make room immediately after the original ruler.
+  for (const tool of Object.values(tools)) {
+      if (tool.order >= order) {
+          tool.order += 1;
+      }
+  }
+
+  tools.worldAtlasRuler = {
+
+      name: "worldAtlasRuler",
+
+      title: "World Atlas — Geographic Ruler",
+
+      icon: "fa-solid fa-globe",
+
+      order,
+
+      visible: !canvas.scene ||
+          canvas.scene.name === WORLD_ATLAS_SCENE,
+
+      control: false,
+      interaction: false,
+      creation: false,
+
+      onChange: (event, active) => {
+
+          if (active) {
+              atlasGeoRuler.enable();
+          } else {
+              atlasGeoRuler.disable();
+          }
+      }
+  };
+});
+
+function installAtlasRulerUnits() {
+
+  const BaseRuler = CONFIG.Canvas.rulerClass;
+
+  if (!BaseRuler?.prototype?._getWaypointLabelContext) {
+      console.warn("World Atlas: Ruler API unavailable");
+      return;
+  }
+
+  CONFIG.Canvas.rulerClass = class extends BaseRuler {
+
+      _getWaypointLabelContext(waypoint, state) {
+
+          const context =
+              super._getWaypointLabelContext(
+                  waypoint,
+                  state
+              );
+
+          // Only modify the World scene
+          if (canvas.scene?.name !== WORLD_ATLAS_SCENE) {
+              return context;
+          }
+
+          if (context?.distance?.total == null) {
+              return context;
+          }
+
+          const units = String(
+              canvas.scene.grid.units
+          ).toLowerCase().trim();
+
+          if (!["ft", "feet", "foot"].includes(units)) {
+              return context;
+          }
+
+          const feet = Number(
+              waypoint.measurement?.distance
+          );
+
+          // Retain normal Foundry labels below one mile
+          if (!Number.isFinite(feet) || feet < 5280) {
+              return context;
+          }
+
+          const miles = (feet / 5280).toLocaleString(
+              "en-GB",
+              {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2
+              }
+          );
+
+          // Modify the label only, not the measurement
+          return {
+              ...context,
+              distance: {
+                  ...context.distance,
+                  total: `${miles} mi · ${context.distance.total}`
+              }
+          };
+      }
+  };
+}
+
+//Hooks.once("setup", installAtlasRulerUnits);
 
 class WorldAtlasEngine {
   constructor() {
@@ -234,6 +904,35 @@ class WorldAtlasEngine {
     return { vx: this.windField.vx[gy][gx], vy: this.windField.vy[gy][gx] };
   }
 
+  updateGridVisibility() {
+      const mesh = canvas.interface?.grid?.mesh;
+
+      if (!mesh || !canvas.scene) return;
+
+      const zoom = canvas.stage.scale.x;
+      const gridSize = canvas.grid.size;
+      const screenSize = gridSize * zoom;
+
+      const fadeStart = 15;
+      const fadeEnd = 40;
+
+      let fade = Math.max(
+          0,
+          Math.min(
+              1,
+              (screenSize - fadeStart) /
+              (fadeEnd - fadeStart)
+          )
+      );
+
+      // Smoothstep interpolation
+      fade = fade * fade * (3 - 2 * fade);
+
+      const baseAlpha = canvas.scene.grid.alpha ?? 0.3;
+
+      mesh.alpha = baseAlpha * fade;
+  }
+
   mountToCanvas() {
     if (this.rootContainer) {
       for (const tile of this._shadowTiles || []) {
@@ -249,6 +948,8 @@ class WorldAtlasEngine {
     
       this.rootContainer.destroy({ children: true });
     }
+
+    this._rasterTileKey = null;
 
     this.rootContainer = new PIXI.Container();
     this.rootContainer.name = "WorldAtlasRoot";
@@ -279,7 +980,11 @@ class WorldAtlasEngine {
 
     this.smokeContainer = new PIXI.Container();
     this.smokeParticles = [];
-    const cloudTex = this.createToxicCloudTexture();
+    
+    const cloudTex = PIXI.Texture.from(
+      `${ASSET_ROOT}/mist_daub.png`
+    );
+
     const sceneW = canvas.scene.dimensions.width;
     const sceneH = canvas.scene.dimensions.height;
 
@@ -303,8 +1008,13 @@ class WorldAtlasEngine {
 
         const spr = new PIXI.Sprite(cloudTex);
         spr.anchor.set(0.5);
+
         spr.rotation = (seedIdx * 0.9) % (Math.PI * 2);
-        spr.tint = seedIdx % 3 === 0 ? 0x353b2c : 0x1d2022;
+        spr.tint = seedIdx % 3 === 0
+          ? 0x555d48
+          : 0x3d4247;
+
+        spr.blendMode = PIXI.BLEND_MODES.MULTIPLY;
         this.smokeContainer.addChild(spr);
 
         this.smokeParticles.push({
@@ -319,7 +1029,7 @@ class WorldAtlasEngine {
           boost: v.boost,
           windMult: v.windMult,
           phase: seedIdx * 0.7,
-          speed: (0.0038 + (seedIdx % 4) * 0.0007) * v.windMult,
+          speed: ((0.0038 + (seedIdx % 4) * 0.0007) * v.windMult) / 2,
           rotSpeed: (seedIdx % 2 === 0 ? 1 : -1) * 0.035
         });
       }
@@ -392,7 +1102,7 @@ class WorldAtlasEngine {
       { cx: 0.22, cy: 0.60 }, { cx: 0.44, cy: 0.64 }, { cx: 0.68, cy: 0.62 }, { cx: 0.34, cy: 0.72 }
     ];
 
-    flockCenters.forEach((fc, fIdx) => {
+    /*flockCenters.forEach((fc, fIdx) => {
       const birds = [];
       for (let b = 0; b < 5; b++) {
         const bSpr = new PIXI.Sprite(birdTex);
@@ -415,7 +1125,7 @@ class WorldAtlasEngine {
         orbitSpeed: (fIdx % 2 === 0 ? 1 : -1) * 0.14,
         birds
       });
-    });
+    });*/
 
     this.solarFilter = new PIXI.ColorMatrixFilter();
     this.tileContainer.filters = [this.solarFilter];
@@ -445,21 +1155,32 @@ class WorldAtlasEngine {
     this.rootContainer.eventMode = "none";
     this.rootContainer.interactiveChildren = false;
 
-    canvas.stage.addChild(this.rootContainer);
+    this.rootContainer.elevation = 0;
+    this.rootContainer.sortLayer = 100;
+    this.rootContainer.sort = 0;
+    this.rootContainer.zIndex = 0;
+
+    canvas.primary.addChild(this.rootContainer);
 
     this.buildHUD();
     canvas.app.ticker.remove(this.onTick, this);
     canvas.app.ticker.add(this.onTick, this);
-    Hooks.on("canvasPan", () => this.updateViewport());
+    
+    if (this._atlasPanHook != null) {
+      Hooks.off("canvasPan", this._atlasPanHook);
+    }
+    
+    this._atlasPanHook = Hooks.on("canvasPan", () => {
+      this.updateViewport();
+    });
+
     this.updateViewport();
 
     if (canvas.scene?.name === WORLD_ATLAS_SCENE) {
       installAtlasCameraBounds();
       canvas.pan({});
     }
-  }
-
-  
+  }  
   
   onTick(ticker) {
 
@@ -595,7 +1316,7 @@ class WorldAtlasEngine {
         if (p.isAnchor) {
           const pulse = 0.85 + Math.sin(p.phase + p.age * 3.0) * 0.14;
           p.spr.scale.set(p.baseSize * pulse);
-          p.spr.alpha = 0.36 * diurnalSurge * (p.boost || 1.0) * (this._baseSmokeAlpha || 0.75) * Math.max(0.30, gapOpening);
+          p.spr.alpha = 0.8 * diurnalSurge * (p.boost || 1.0) * (this._baseSmokeAlpha || 0.75) * Math.max(0.80, gapOpening);
           p.spr.position.set(p.ventX * sceneW, p.ventY * sceneH);
           continue;
         }
@@ -616,7 +1337,7 @@ class WorldAtlasEngine {
 
         const birthFade = Math.min(1.0, p.age / 0.18) * 0.5;
         const disperseFade = Math.pow(1.0 - p.age, 1.4);
-        p.spr.alpha = birthFade * disperseFade * diurnalSurge * (p.boost || 1.0) * (this._baseSmokeAlpha || 0.75) * Math.max(0.15, gapOpening) * 0.44;
+        p.spr.alpha = birthFade * disperseFade * diurnalSurge * (p.boost || 1.0) * (this._baseSmokeAlpha || 0.75) * Math.max(0.15, gapOpening) * 0.8;
         p.spr.position.set(p.nx * sceneW, p.ny * sceneH);
       }
     }
@@ -773,9 +1494,72 @@ class WorldAtlasEngine {
     };
   }
 
+  syncAtlasRenderLayer() {
+      if (!this.rootContainer || !canvas.scene) return;
+
+      const primary = canvas.primary;
+      const interfaceGroup = canvas.interface;
+      const parent = interfaceGroup?.parent;
+
+      if (!primary || !parent) return;
+
+      const gridScreenPx =
+          canvas.grid.size * canvas.stage.scale.x;
+
+      const tacticalMode = gridScreenPx >= 15;
+
+      // Check whether the viewport crosses the world seam.
+      const screen = canvas.app.renderer.screen;
+
+      const left = interfaceGroup.toLocal(
+          new PIXI.Point(screen.x, screen.y)
+      ).x;
+
+      const right = interfaceGroup.toLocal(
+          new PIXI.Point(
+              screen.x + screen.width,
+              screen.y + screen.height
+          )
+      ).x;
+
+      const map = getAtlasMapRect();
+
+      const crossesSeam = atlasWrapX() && (
+          left < map.x ||
+          right > map.x + map.width
+      );
+
+      // Native tactical rendering.
+      if (tacticalMode && !crossesSeam) {
+          if (this.rootContainer.parent === primary) return;
+
+          this.rootContainer.elevation = 0;
+          this.rootContainer.sortLayer = 100;
+          this.rootContainer.sort = 0;
+          this.rootContainer.zIndex = 0;
+
+          primary.addChild(this.rootContainer);
+          primary.renderDirty = true;
+
+      // Unrestricted world rendering.
+      } else {
+          if (this.rootContainer.parent === parent) return;
+
+          this.rootContainer.zIndex = interfaceGroup.zIndex;
+
+          parent.addChildAt(
+              this.rootContainer,
+              parent.getChildIndex(interfaceGroup)
+          );
+      }
+  }
+
   updateViewport() {
     if (!canvas?.scene || !this.rootContainer) return;
 
+    this.syncAtlasRenderLayer();
+
+    this.updateGridVisibility();
     const sceneW = canvas.scene.dimensions.width;
     const sceneH = canvas.scene.dimensions.height;
     const bounds = this.getExactScreenBounds(sceneW, sceneH);
@@ -783,6 +1567,14 @@ class WorldAtlasEngine {
     const effectivePx = sceneW * bounds.scale;
     const rawZoom = Math.log2(Math.max(256, effectivePx) / TILE_SIZE);
     const z = Math.max(0, Math.min(MAX_RASTER_ZOOM, Math.ceil(rawZoom)));
+
+    const reliefT = Math.max(
+      0,
+      Math.min(1, (rawZoom - 8.0) / 3.0)
+    );
+    
+    const reliefFade =
+      1.0 - reliefT * reliefT * (3.0 - 2.0 * reliefT);
 
     this.tileContainer.alpha = 1.0;
 
@@ -793,22 +1585,28 @@ class WorldAtlasEngine {
     this.vectorContainer.alpha = vectorBlend;
     this.vectorContainer.visible = vectorBlend > 0.01;
 
-    this.hillshadeOverlay.visible = vectorBlend > 0.01;
-    this.hillshadeOverlay.alpha = vectorBlend * 0.50;
+    this.hillshadeOverlay.alpha =
+      vectorBlend * 0.50 * reliefFade;
+
+    this.hillshadeOverlay.visible =
+      this.hillshadeOverlay.alpha > 0.01;
 
     if (this.normalHillshade && this.elevMeta) {
       const { x_off, y_off, norm_w, norm_h } = this.elevMeta;
       this.normalHillshade.position.set(x_off * sceneW, y_off * sceneH);
       this.normalHillshade.width = norm_w * sceneW;
       this.normalHillshade.height = norm_h * sceneH;
-      this.normalHillshade.visible = vectorBlend > 0.02;
-      this.normalHillshade.alpha = vectorBlend * 0.65;
+      this.normalHillshade.alpha =
+        vectorBlend * 0.65 * reliefFade;
+
+      this.normalHillshade.visible =
+        this.normalHillshade.alpha > 0.01;
     }
 
     const tacticalFade = Math.max(0.28, Math.min(1, 1 - (rawZoom - 6.2) / 2.2));
     this._baseMistAlpha = tacticalFade * 0.45;
     this._baseMistAlphaB = tacticalFade * 0.38;
-    this._baseSmokeAlpha = Math.max(0.12, tacticalFade * 0.4);
+    this._baseSmokeAlpha = Math.max(0.5, tacticalFade * 0.8);
 
     this.mistContainer.visible = this.state.showMist;
     this.mistContainerB.visible = this.state.showMist;
@@ -852,11 +1650,36 @@ class WorldAtlasEngine {
     const minY = Math.max(0, Math.floor(bounds.top / tileSceneH) - 2);
     const maxY = Math.min(gridCount - 1, Math.floor(bounds.bottom / tileSceneH) + 2);
 
-    this.tileContainer.removeChildren();
-    this.waterContainer.removeChildren();
-    this.biolumContainer.removeChildren();
-    this.mistContainer.removeChildren();
-    this.mistContainerB.removeChildren();
+    const tileKey = [
+      z,
+      sceneW,
+      sceneH,
+      minX,
+      maxX,
+      minY,
+      maxY,
+      atlasWrapX(),
+      this.state.showMist,
+      this.shadowContainer.visible,
+      this.hillshadeOverlay.visible,
+      this.waterContainer.renderable,
+      this.biolumContainer.renderable
+    ].join(":");
+    
+    if (this._rasterTileKey === tileKey) return;
+    
+    for (const container of [
+      this.tileContainer,
+      this.waterContainer,
+      this.biolumContainer,
+      this.mistContainer,
+      this.mistContainerB,
+      this.hillshadeOverlay
+    ]) {
+      for (const child of container.removeChildren()) {
+        child.destroy();
+      }
+    }
     
     for (const sprite of this.shadowContainer.removeChildren()) {
       const shader =
@@ -872,8 +1695,6 @@ class WorldAtlasEngine {
     this._shadowTiles = [];
     this._shadowPairHour = -1;
 
-    this.hillshadeOverlay.removeChildren();
-
     // Support all 24 hourly shadow layers (00-23)
     const shadowZ = Math.min(5, z);
 
@@ -888,20 +1709,26 @@ class WorldAtlasEngine {
         baseSpr.height = tileSceneH;// + 1;
         this.tileContainer.addChild(baseSpr);
 
-        const waterTex = this.getTileTexture("water", z, tx, ty);
-        const waterSpr = new PIXI.Sprite(waterTex);
-        waterSpr.position.set(px, py);
-        waterSpr.width = tileSceneW;// + 1;
-        waterSpr.height = tileSceneH;// + 1;
-        waterSpr.tint = 0xffe6b3;
-        this.waterContainer.addChild(waterSpr);
-
-        const bioSpr = new PIXI.Sprite(waterTex);
-        bioSpr.position.set(px, py);
-        bioSpr.width = tileSceneW;// + 1;
-        bioSpr.height = tileSceneH;// + 1;
-        bioSpr.tint = 0x169ec4;
-        this.biolumContainer.addChild(bioSpr);
+        if (
+          this.waterContainer.renderable ||
+          this.biolumContainer.renderable
+        ) {
+          const waterTex = this.getTileTexture("water", z, tx, ty);
+        
+          const waterSpr = new PIXI.Sprite(waterTex);
+          waterSpr.position.set(px, py);
+          waterSpr.width = tileSceneW;
+          waterSpr.height = tileSceneH;
+          waterSpr.tint = 0xffe6b3;
+          this.waterContainer.addChild(waterSpr);
+        
+          const bioSpr = new PIXI.Sprite(waterTex);
+          bioSpr.position.set(px, py);
+          bioSpr.width = tileSceneW;
+          bioSpr.height = tileSceneH;
+          bioSpr.tint = 0x169ec4;
+          this.biolumContainer.addChild(bioSpr);
+        }
 
         if (this.hillshadeOverlay.visible) {
           const hsSpr = new PIXI.Sprite(this.getTileTexture("base", z, tx, ty));
@@ -929,7 +1756,7 @@ class WorldAtlasEngine {
     }
 
     
-    if (this.state.showShadows) {
+    if (this.shadowContainer.visible) {
 
       const sGrid = 2 ** shadowZ;
       const sW = sceneW / sGrid;
@@ -1001,8 +1828,10 @@ class WorldAtlasEngine {
 
       this.updateShadowBlend();
     }
+  
+    this._rasterTileKey = tileKey;
   }
-
+  
   createShadowMesh(x, y, width, height) {
     const major = Number.parseInt(PIXI.VERSION, 10);
   
@@ -1452,8 +2281,24 @@ class WorldAtlasEngine {
       };
     }
 
-    const texScale = 1.0;
-    const texMatrix = new PIXI.Matrix().scale(texScale, texScale);
+    const BRUSH_SCALE = 100000.0;//24.0;
+
+    const texScale = BRUSH_SCALE * (canvas.grid.size / 100);
+
+    const texMatrix = new PIXI.Matrix().scale(
+      texScale,
+      texScale
+    );
+
+    const WATER_BRUSH_SCALE = 100000;//36.0;
+
+    const waterScale =
+      WATER_BRUSH_SCALE * (canvas.grid.size / 100);
+
+    const waterTexMatrix = new PIXI.Matrix().scale(
+      waterScale,
+      waterScale
+    );
 
     const padX = (bounds.right - bounds.left) * 0.5;
     const padY = (bounds.bottom - bounds.top) * 0.5;
@@ -1465,7 +2310,7 @@ class WorldAtlasEngine {
 
     const seaRepeats = Math.max(
       1,
-      Math.round(sceneW / seaTextureWidth)
+      Math.round(sceneW / (seaTextureWidth * waterScale))
     );
 
     const seaScale =
@@ -1503,16 +2348,35 @@ class WorldAtlasEngine {
     const vMinY = (bounds.top - padY) / sceneH;
     const vMaxY = (bounds.bottom + padY) / sceneH;
 
+    this._polygonBoundsCache ??= new WeakMap();
+
     const polyOverlapsView = (pts) => {
-      let minX = 1, maxX = 0, minY = 1, maxY = 0;
-      for (let i = 0; i < pts.length; i++) {
-        const [px, py] = pts[i];
-        if (px < minX) minX = px;
-        if (px > maxX) maxX = px;
-        if (py < minY) minY = py;
-        if (py > maxY) maxY = py;
+      let box = this._polygonBoundsCache.get(pts);
+
+      if (!box) {
+        let minX = Infinity;
+        let maxX = -Infinity;
+        let minY = Infinity;
+        let maxY = -Infinity;
+
+        for (const [px, py] of pts) {
+          minX = Math.min(minX, px);
+          maxX = Math.max(maxX, px);
+          minY = Math.min(minY, py);
+          maxY = Math.max(maxY, py);
+        }
+
+        box = { minX, maxX, minY, maxY };
+
+        this._polygonBoundsCache.set(pts, box);
       }
-      return !(maxX < vMinX || minX > vMaxX || maxY < vMinY || minY > vMaxY);
+
+      return !(
+        box.maxX < vMinX ||
+        box.minX > vMaxX ||
+        box.maxY < vMinY ||
+        box.minY > vMaxY
+      );
     };
 
     const drawNoisyCoastalWaves = (list) => {
@@ -1603,10 +2467,15 @@ class WorldAtlasEngine {
             : 1;
     
         if (texture) {
-          g.beginTextureFill({
-            texture,
-            matrix: texMatrix
-          });
+          if (texture) {
+            g.beginTextureFill({
+              texture,
+              matrix: texture === this.biomeTextures.sea ? 
+                seaMatrix : texMatrix,
+              color: fillColor ?? 0xffffff,
+              alpha: fillAlpha
+            });
+          }
         } else if (fillColor !== null) {
           g.beginFill(fillColor, fillAlpha);
         }
@@ -1628,8 +2497,37 @@ class WorldAtlasEngine {
       }
     };
 
-    drawNoisyCoastalWaves(this.vectors.coastlines);
-    drawStroke(this.vectors.coastlines, 3.5, 0xb8a378, 0.65);
+    const gridScreenPx = canvas.grid.size * bounds.scale;
+
+    const shoreT = Math.max(
+      0,
+      Math.min(1, (gridScreenPx - 4) / 12)
+    );
+
+    const shoreBlend =
+      shoreT * shoreT * (3 - 2 * shoreT);
+
+    if (shoreBlend < 0.5) {
+      drawNoisyCoastalWaves(this.vectors.coastlines);
+    }
+
+    if (shoreBlend < 1) {
+      drawStroke(
+        this.vectors.coastlines,
+        3.5,
+        0xb8a378,
+        0.65 * (1 - shoreBlend)
+      );
+    }
+
+    if (shoreBlend > 0.01) {
+      drawStroke(
+        this.vectors.coastlines,
+        gridScreenPx * 2.0,
+        0x739c91,
+        0.55 * shoreBlend
+      );
+    }
 
     drawCleanFill(
       this.vectors.coastlines,
@@ -1660,8 +2558,31 @@ class WorldAtlasEngine {
       );
     }
 
-    drawCleanFill(this.vectors.rivers, null, 0x22566e, 0.88, true);
-    drawStroke(this.vectors.coastlines, 2.0, 0x1a1520, 0.85);
+    drawCleanFill(
+      this.vectors.rivers,
+      this.biomeTextures.sea,
+      0xd6e8df,
+      1.0,
+      true
+    );
+    
+    if (shoreBlend < 1) {
+      drawStroke(
+        this.vectors.coastlines,
+        2.0,
+        0x1a1520,
+        0.85 * (1 - shoreBlend)
+      );
+    }
+    
+    if (shoreBlend > 0.01) {
+      drawStroke(
+        this.vectors.coastlines,
+        gridScreenPx * 0.3,
+        0xc7ad7f,
+        0.45 * shoreBlend
+      );
+    }
   }
 
   buildHUD() {
@@ -1681,6 +2602,27 @@ class WorldAtlasEngine {
       </div>
     `;
     document.body.appendChild(hud);
+
+    const feetPerPixel =
+        canvas.scene.grid.distance / canvas.grid.size;
+
+    const worldWidthMiles =
+        canvas.scene.dimensions.width *
+        feetPerPixel / 5280;
+
+    const worldHeightMiles =
+        canvas.scene.dimensions.height *
+        feetPerPixel / 5280;
+
+    const worldSizeRow = document.createElement("div");
+
+    worldSizeRow.className = "wa-row";
+
+    worldSizeRow.textContent =
+        `World: ${worldWidthMiles.toFixed(2)} × ` +
+        `${worldHeightMiles.toFixed(2)} mi`;
+
+    hud.prepend(worldSizeRow);
 
     const toggleBtn = (id, key) => {
       const el = document.getElementById(id);
@@ -1877,6 +2819,7 @@ Hooks.on("canvasReady", () => {
 });
 
 Hooks.on("preUpdateToken", (tokenDoc, change) => {
+  return;
   if ((change.x === undefined && change.y === undefined) || !atlas.elevGrid) return;
   const oldElev = atlas.getElevationAt(tokenDoc.x, tokenDoc.y);
   const newX = change.x ?? tokenDoc.x;

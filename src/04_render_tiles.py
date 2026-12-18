@@ -10,6 +10,9 @@ import cv2
 import numpy as np
 import rasterio
 from scipy.ndimage import gaussian_filter, map_coordinates, distance_transform_edt
+import sys
+
+BASE_ONLY = "--base-only" in sys.argv
 
 # ==========================================
 # CONFIGURATION
@@ -19,8 +22,17 @@ HYDRO_TIF = "hydro_mask.tif"
 BIOMES_PNG = "biomes.png"
 CROP_JSON = "master_crop.json"
 
-OUTPUT_FULL_MAP = "world_rendered_final.png"
-TILES_BASE_DIR = "tiles/base"
+OUTPUT_FULL_MAP = (
+    "world_rendered_seam_test.png"
+    if BASE_ONLY
+    else "world_rendered_final.png"
+)
+
+TILES_BASE_DIR = (
+    "tiles/base_seam_test"
+    if BASE_ONLY
+    else "tiles/base"
+)
 TILES_WATER_DIR = "tiles/water"
 TILES_MIST_DIR = "tiles/mist"
 TILES_SMOKE_DIR = "tiles/smoke"
@@ -51,11 +63,28 @@ def find_smoke_pdf():
             return fname
     return "Smoke.pdf"
 
+def cylindrical_gradient(values):
+    dy, dx = np.gradient(values)
+
+    dx[:, 0] = (
+        values[:, 1] - values[:, -1]
+    ) * 0.5
+
+    dx[:, -1] = (
+        values[:, 0] - values[:, -2]
+    ) * 0.5
+
+    return dy, dx
+
 def generate_noise(shape, sigmas_weights, seed=42):
     rng = np.random.default_rng(seed)
     out = np.zeros(shape, dtype=np.float32)
     for sigma, w in sigmas_weights:
-        n = gaussian_filter(rng.standard_normal(shape).astype(np.float32), sigma=sigma, mode="reflect")
+        n = gaussian_filter(
+            rng.standard_normal(shape).astype(np.float32),
+            sigma=sigma,
+            mode=("reflect", "wrap")
+        )
         n /= (np.std(n) + 1e-6)
         out += n * w
     return out
@@ -67,9 +96,14 @@ def kuwahara_filter(img_bgr, radius=5):
     gray_sq = gray * gray
 
     pad = radius
-    b_pad = np.pad(img, ((pad, pad), (pad, pad), (0, 0)), mode="reflect")
-    g_pad = np.pad(gray, ((pad, pad), (pad, pad)), mode="reflect")
-    gsq_pad = np.pad(gray_sq, ((pad, pad), (pad, pad)), mode="reflect")
+    b_pad = np.pad(img, ((0, 0), (pad, pad), (0, 0)), mode="wrap")
+    b_pad = np.pad(b_pad, ((pad, pad), (0, 0), (0, 0)), mode="reflect")
+
+    g_pad = np.pad(gray, ((0, 0), (pad, pad)), mode="wrap")
+    g_pad = np.pad(g_pad, ((pad, pad), (0, 0)), mode="reflect")
+
+    gsq_pad = np.pad(gray_sq, ((0, 0), (pad, pad)), mode="wrap")
+    gsq_pad = np.pad(gsq_pad, ((pad, pad), (0, 0)), mode="reflect")
     del img, gray, gray_sq
 
     h, w, _ = img_bgr.shape
@@ -147,7 +181,12 @@ def warp_and_texture_biomes(biomes_bgr, elev, hydro):
 
     warped = np.zeros_like(biomes_bgr, dtype=np.float32)
     for c in range(3):
-        warped[..., c] = map_coordinates(biomes_bgr[..., c].astype(np.float32), [wy, wx], order=1)
+        warped[..., c] = map_coordinates(
+            biomes_bgr[..., c].astype(np.float32),
+            [wy, wx],
+            order=1,
+            mode="grid-wrap"
+        )    
     del yy, xx, wy, wx, dx, dy
     gc.collect()
 
@@ -173,7 +212,7 @@ def warp_and_texture_biomes(biomes_bgr, elev, hydro):
     warped += clump[..., None] * 13.0
     del clump
 
-    gy, gx = np.gradient(elev.astype(np.float32))
+    gy, gx = cylindrical_gradient(elev.astype(np.float32))
     slope_mag = np.hypot(gx, gy) * scale_f
     del gy, gx
 
@@ -237,7 +276,13 @@ def apply_clipped_disco_golden_hour(shaded_u8, elev):
     p_float = np.clip((p_float - 112.0) * 1.12 + 118.0, 0, 255)
 
     elev_scale = w / 3035.0
-    dy, dx = np.gradient(gaussian_filter(elev, sigma=1.3 * elev_scale))
+    dy, dx = cylindrical_gradient(
+        gaussian_filter(
+            elev,
+            sigma=1.3 * elev_scale,
+            mode=("reflect", "wrap")
+        )
+    )
     slope = np.pi / 2.0 - np.arctan(np.hypot(dx, dy) * (0.15 / elev_scale))
     aspect = np.arctan2(-dx, dy)
     del dy, dx
@@ -419,6 +464,43 @@ def slice_xyz_tiles(image_bgra, out_dir, max_zoom, tile_size=256):
                 ]
                 cv2.imwrite(os.path.join(tile_folder, f"{ty}.png"), tile)
 
+def blend_ocean_seam(image, elev, fraction=0.01):
+    h, w = elev.shape
+
+    band = min(
+        max(2, int(round(w * fraction))),
+        w // 2
+    )
+
+    if band < 2:
+        return image
+
+    for d in range(band):
+        left = d
+        right = w - 1 - d
+
+        mask = (
+            (elev[:, left] < 0) &
+            (elev[:, right] < 0)
+        )
+
+        weight = 0.25 * (
+            1.0 + np.cos(np.pi * d / (band - 1))
+        )
+
+        a = image[mask, left].astype(np.float32)
+        b = image[mask, right].astype(np.float32)
+
+        image[mask, left] = np.rint(
+            a * (1.0 - weight) + b * weight
+        ).astype(np.uint8)
+
+        image[mask, right] = np.rint(
+            b * (1.0 - weight) + a * weight
+        ).astype(np.uint8)
+
+    return image
+
 def main():
     print("Loading elevation, hydrology, and biome layers...")
     with rasterio.open(ELEVATION_TIF) as src:
@@ -456,7 +538,7 @@ def main():
         del near_reef, sunken_shelf, abyss_t
 
     micro_dem = elev + generate_noise((h, w), [(2.0 * scale_f, 0.6), (0.8 * scale_f, 0.4)], seed=77) * 18.0
-    dy, dx = np.gradient(micro_dem)
+    dy, dx = cylindrical_gradient(micro_dem)
     del micro_dem
     slope = np.pi / 2.0 - np.arctan(np.hypot(dx, dy) * (0.12 / scale_f))
     aspect = np.arctan2(-dx, dy)
@@ -507,7 +589,14 @@ def main():
         del sea_glazed
         gc.collect()
 
-    prev_w = min(4096, w)
+    print("Blending cylindrical ocean seam...")
+
+    final_base = blend_ocean_seam(
+        final_base,
+        elev,
+        fraction=0.01
+    )
+
     prev_h = int(round(h * (prev_w / w)))
     cv2.imwrite(OUTPUT_FULL_MAP, cv2.resize(final_base, (prev_w, prev_h), interpolation=cv2.INTER_AREA))
     print(f"Saved preview: {OUTPUT_FULL_MAP}")
@@ -516,6 +605,10 @@ def main():
     slice_xyz_tiles(final_base, TILES_BASE_DIR, MAX_ZOOM, TILE_SIZE)
     del final_base
     gc.collect()
+
+    if BASE_ONLY:
+        print("Seam-corrected terrain completed!")
+        return
 
     print("Building & slicing animated water flow tiles...")
     land_u8 = land_mask.astype(np.uint8)
