@@ -1,3 +1,5 @@
+import { AtlasTerrainDetail } from "./atlas-terrain-detail.js";
+
 const MODULE_ID = "world-atlas";
 const ASSET_ROOT = `modules/${MODULE_ID}/src`;
 const TILE_SIZE = 256;
@@ -731,6 +733,7 @@ class WorldAtlasEngine {
       simulatedHour: 6.0,
       autoTime: true,
       driftTime: 0,
+      showSlope: false,
     };
   }
 
@@ -749,35 +752,149 @@ class WorldAtlasEngine {
     this.windField = await windRes.json();
   }
 
-  getElevationAt(sceneX, sceneY) {
-    if (!this.elevGrid || !this.elevMeta || !canvas.scene) return 0;
-    const rawX =
-      sceneX / canvas.scene.dimensions.width;
+  getElevationAt(sceneX, sceneY, raw = false) {
+    if (!this.elevGrid || !this.elevMeta || !canvas.scene) {
+      return raw ? NaN : 0;
+    }
+
+    const { width, height } = canvas.scene.dimensions;
 
     const nx = atlasWrapX()
-      ? atlasMod(rawX, 1)
-      : rawX;
+      ? atlasMod(sceneX / width, 1)
+      : sceneX / width;
 
-    const ny = sceneY / canvas.scene.dimensions.height;
+    const ny = sceneY / height;
 
-    const { cols, rows, x_off, y_off, norm_w, norm_h } = this.elevMeta;
+    const {
+      cols, rows,
+      x_off, y_off,
+      norm_w, norm_h
+    } = this.elevMeta;
+
     const gx = ((nx - x_off) / norm_w) * (cols - 1);
     const gy = ((ny - y_off) / norm_h) * (rows - 1);
 
-    if (gx < 0 || gx >= cols - 1 || gy < 0 || gy >= rows - 1) return -10000;
+    if (
+      gx < 0 || gx > cols - 1 ||
+      gy < 0 || gy > rows - 1
+    ) {
+      return raw ? NaN : -10000;
+    }
 
-    const x0 = Math.floor(gx);
-    const y0 = Math.floor(gy);
+    const x0 = Math.min(cols - 2, Math.floor(gx));
+    const y0 = Math.min(rows - 2, Math.floor(gy));
+
     const fx = gx - x0;
     const fy = gy - y0;
 
-    const v00 = this.elevGrid[y0 * cols + x0];
-    const v10 = this.elevGrid[y0 * cols + (x0 + 1)];
-    const v01 = this.elevGrid[(y0 + 1) * cols + x0];
-    const v11 = this.elevGrid[(y0 + 1) * cols + (x0 + 1)];
+    const i = y0 * cols + x0;
 
-    const interp = (v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy;
-    return Math.round(interp / 5) * 5;
+    const h =
+      this.elevGrid[i] * (1-fx) * (1-fy) +
+      this.elevGrid[i+1] * fx * (1-fy) +
+      this.elevGrid[i+cols] * (1-fx) * fy +
+      this.elevGrid[i+cols+1] * fx * fy;
+
+    return raw ? h : Math.round(h / 5) * 5;
+  }
+
+  getTerrainSlopeAt(sceneX, sceneY) {
+    if (!this.elevMeta || !this.elevGrid || !canvas.scene) {
+      return null;
+    }
+
+    const { width, height } = canvas.scene.dimensions;
+
+    const {
+      cols, rows,
+      x_off, y_off,
+      norm_w, norm_h
+    } = this.elevMeta;
+
+    const feetPerPx =
+      canvas.scene.grid.distance / canvas.grid.size;
+
+    const x = atlasWrapX()
+      ? atlasMod(sceneX, width)
+      : sceneX;
+
+    const y = sceneY;
+
+    const h = this.getElevationAt(x, y, true);
+
+    if (!Number.isFinite(h) || h < 0) return null;
+
+    // Sample relative to the actual elevation resolution.
+    const dx = width * norm_w / (cols - 1) * 0.5;
+    const dy = height * norm_h / (rows - 1) * 0.5;
+
+    const sample = (a, b) => {
+      if (
+        a < x_off * width ||
+        a >= (x_off + norm_w) * width ||
+        b < y_off * height ||
+        b > (y_off + norm_h) * height
+      ) {
+        return NaN;
+      }
+
+      const v = this.getElevationAt(a, b, true);
+
+      // Avoid treating ocean depth as a hillside.
+      return v >= 0 ? v : NaN;
+    };
+
+    const derivative = (a, b, d) => {
+      if (Number.isFinite(a) && Number.isFinite(b)) {
+        return (b - a) / (2 * d * feetPerPx);
+      }
+
+      if (Number.isFinite(b)) {
+        return (b - h) / (d * feetPerPx);
+      }
+
+      if (Number.isFinite(a)) {
+        return (h - a) / (d * feetPerPx);
+      }
+
+      return NaN;
+    };
+
+    const west = sample(x - dx, y);
+    const east = sample(x + dx, y);
+    const north = sample(x, y - dy);
+    const south = sample(x, y + dy);
+
+    const sx = derivative(west, east, dx);
+    const sy = derivative(north, south, dy);
+
+    // Positive values represent convex ridges.
+    // Negative values represent concave valleys.
+    let ridge = 0;
+
+    if ([west, east, north, south].every(Number.isFinite)) {
+      const surrounding =
+        (west + east + north + south) / 4;
+
+      ridge = Math.tanh(
+        (h - surrounding) / 45
+      );
+    }
+
+    if (!Number.isFinite(sx) || !Number.isFinite(sy)) {
+      return null;
+    }
+
+    const grade = 100 * Math.hypot(sx, sy);
+
+    return {
+      elevation: h,
+      sx,
+      sy,
+      ridge,
+      grade,
+      degrees: Math.atan(grade / 100) * 180 / Math.PI
+    };
   }
 
   hash2D(x, y) {
@@ -819,16 +936,41 @@ class WorldAtlasEngine {
     const c = document.createElement("canvas");
     c.width = 512;
     c.height = 512;
+
     const ctx = c.getContext("2d");
 
-    const g = ctx.createRadialGradient(256, 256, 18, 256, 256, 250);
-    g.addColorStop(0.0, "rgba(83, 90, 126, 1.0)");
-    g.addColorStop(0.36, "rgba(115, 124, 163, 1.0)");
-    g.addColorStop(0.66, "rgba(195, 203, 229, 1.0)");
-    g.addColorStop(1.0, "rgba(255, 255, 255, 1.0)");
+    const g = ctx.createRadialGradient(
+        256, 256, 0,
+        256, 256, 256
+    );
+
+    g.addColorStop(
+        0.0, "rgba(90, 99, 137, 1.0)"
+    );
+
+    g.addColorStop(
+        0.22, "rgba(100, 109, 148, 1.0)"
+    );
+
+    g.addColorStop(
+        0.45, "rgba(143, 153, 185, 1.0)"
+    );
+
+    g.addColorStop(
+        0.67, "rgba(202, 210, 232, 1.0)"
+    );
+
+    g.addColorStop(
+        0.85, "rgba(239, 243, 251, 1.0)"
+    );
+
+    g.addColorStop(
+        1.0, "rgba(255, 255, 255, 1.0)"
+    );
 
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 512, 512);
+
     return PIXI.Texture.from(c);
   }
 
@@ -934,6 +1076,9 @@ class WorldAtlasEngine {
   }
 
   mountToCanvas() {
+
+    this.terrainDetail?.destroy();
+
     if (this.rootContainer) {
       for (const tile of this._shadowTiles || []) {
         const shader = tile.mesh?.shader;
@@ -956,6 +1101,8 @@ class WorldAtlasEngine {
 
     this.tileContainer = new PIXI.Container();
     this.vectorContainer = new PIXI.Container();
+
+    this.terrainDetail = new AtlasTerrainDetail(this);
 
     this.waterContainer = new PIXI.Container();
     this.waterContainer.blendMode = PIXI.BLEND_MODES.SCREEN;
@@ -1135,6 +1282,7 @@ class WorldAtlasEngine {
     this.rootContainer.addChild(
       this.tileContainer,
       this.vectorContainer,
+      this.terrainDetail.container,
       this.hillshadeOverlay,
       this.normalHillshade,
       this.waterContainer,
@@ -1409,6 +1557,12 @@ class WorldAtlasEngine {
     ];
   
     const sunNormX = atlasMod(1 - h / 24, 1);
+
+    this.terrainDetail?.setSun?.(
+      sunNormX,
+      this._terrainSunViewX ?? 0.5
+    );
+
     const nightNormX = atlasMod(sunNormX + 0.5, 1);
   
     const map = getAtlasMapRect();
@@ -1419,7 +1573,7 @@ class WorldAtlasEngine {
     const nightX = nightNormX * sceneW;
     const nightY = map.y + map.height * 0.50;
   
-    const nightWidth = sceneW * 0.85;
+    const nightWidth = sceneW * 0.94;
     const nightHeight = sceneH * 1.75;
   
     const noonDist = Math.abs(h - 12.0);
@@ -1430,7 +1584,23 @@ class WorldAtlasEngine {
   
     const flareWidth = sceneW * 0.92;
     const flareHeight = sceneH * 1.05;
-    const flareAlpha = 0.58;
+    const rawZoom = Math.log2(
+        Math.max(
+            256,
+            sceneW * canvas.stage.scale.x
+        ) / TILE_SIZE
+    );
+
+    const flareT = Math.max(
+        0,
+        Math.min(1, (rawZoom - 5.4) / 0.8)
+    );
+
+    const flareBlend =
+        flareT * flareT * (3 - 2 * flareT);
+
+    const flareAlpha =
+        0.58 - flareBlend * 0.36;
   
     const nightCopies = [
       this.nightShadowB,
@@ -1554,77 +1724,236 @@ class WorldAtlasEngine {
       }
   }
 
+  updatePlaceableCulling(bounds) {
+      if (!game.user?.isGM ||
+          canvas.scene?.name !== WORLD_ATLAS_SCENE) return;
+
+      if (!bounds ||
+          !Number.isFinite(bounds.scale) ||
+          bounds.scale <= 0) return;
+
+      const saved = this._atlasCulled ??= new Map();
+      const current = new Set();
+
+      // Keep objects just outside the viewport ready.
+      const margin = 128 / bounds.scale;
+
+      // Match our existing tactical rendering threshold.
+      const tactical =
+          canvas.grid.size * bounds.scale >= 15;
+
+      const inView = (object) => {
+          const b = object.bounds;
+
+          if (!b || ![
+              b.x, b.y, b.width, b.height
+          ].every(Number.isFinite)) return true;
+
+          return (
+              b.x + b.width >= bounds.left - margin &&
+              b.x <= bounds.right + margin &&
+              b.y + b.height >= bounds.top - margin &&
+              b.y <= bounds.bottom + margin
+          );
+      };
+
+      const cull = (object) => {
+          if (!object || object.destroyed) return;
+
+          if (!saved.has(object)) {
+              if (object.renderable === false) return;
+
+              saved.set(object, object.renderable);
+          }
+
+          current.add(object);
+          object.renderable = false;
+      };
+
+      // Cull token artwork and interface graphics.
+      for (const token of canvas.tokens?.placeables ?? []) {
+          if (!token.controlled &&
+              (!tactical || !inView(token))) {
+
+              cull(token);
+              cull(token.mesh);
+          }
+      }
+
+      // Cull wall graphics, not wall mechanics.
+      for (const wall of canvas.walls?.placeables ?? []) {
+          if (!wall.controlled &&
+              (!tactical || !inView(wall))) {
+
+              cull(wall);
+          }
+      }
+
+      // Restore objects which are no longer culled.
+      for (const [object, original] of saved) {
+          if (!object.destroyed &&
+              current.has(object)) continue;
+
+          if (!object.destroyed) {
+              object.renderable = original;
+          }
+
+          saved.delete(object);
+      }
+  }
+
+  schedulePlaceableCulling() {
+      if (!game.user?.isGM ||
+          canvas.scene?.name !== WORLD_ATLAS_SCENE) return;
+
+      if (this._atlasCullFrame != null) return;
+
+      this._atlasCullFrame = requestAnimationFrame(() => {
+          this._atlasCullFrame = null;
+
+          if (!canvas.ready ||
+              !this.rootContainer ||
+              this.rootContainer.destroyed) return;
+
+          this.updatePlaceableCulling(
+              this.getExactScreenBounds()
+          );
+      });
+  }
+
+  restorePlaceableCulling() {
+      if (this._atlasCullFrame != null) {
+          cancelAnimationFrame(this._atlasCullFrame);
+      }
+
+      this._atlasCullFrame = null;
+
+      for (const [object, original] of
+          this._atlasCulled ?? []) {
+
+          if (!object.destroyed) {
+              object.renderable = original;
+          }
+      }
+
+      this._atlasCulled?.clear();
+  }
+
   updateViewport() {
     if (!canvas?.scene || !this.rootContainer) return;
-
+  
     this.syncAtlasRenderLayer();
-
     this.updateGridVisibility();
+  
     const sceneW = canvas.scene.dimensions.width;
     const sceneH = canvas.scene.dimensions.height;
     const bounds = this.getExactScreenBounds(sceneW, sceneH);
 
+    this._terrainSunViewX = bounds.cx / sceneW;
+  
     const effectivePx = sceneW * bounds.scale;
-    const rawZoom = Math.log2(Math.max(256, effectivePx) / TILE_SIZE);
-    const z = Math.max(0, Math.min(MAX_RASTER_ZOOM, Math.ceil(rawZoom)));
-
-    const reliefT = Math.max(
-      0,
-      Math.min(1, (rawZoom - 8.0) / 3.0)
+  
+    const rawZoom = Math.log2(
+      Math.max(256, effectivePx) / TILE_SIZE
     );
-    
-    const reliefFade =
-      1.0 - reliefT * reliefT * (3.0 - 2.0 * reliefT);
+  
+    const z = Math.max(
+      0,
+      Math.min(MAX_RASTER_ZOOM, Math.ceil(rawZoom))
+    );
+  
+    const gridScreenPx = canvas.grid.size * bounds.scale;
 
+    const smoothFade = (value, start, end) => {
+      const t = Math.max(
+        0,
+        Math.min(1, (value - start) / (end - start))
+      );
+
+      return t * t * (3 - 2 * t);
+    };
+
+    // Matches the existing procedural terrain fade.
+    const localReliefBlend = smoothFade(
+      gridScreenPx, 0.35, 2.35
+    );
+
+    // Remove the coloured raster overlay earlier.
+    const bakedColourFade = 1.0 - smoothFade(
+      gridScreenPx, 0.20, 1.10
+    );
+  
     this.tileContainer.alpha = 1.0;
-
-    const vectorBlend = Math.max(0, Math.min(1, (rawZoom - 5.4) / 0.8));
-
+  
+    const vectorBlend = Math.max(
+      0,
+      Math.min(1, (rawZoom - 5.4) / 0.8)
+    );
+  
     this._rasterWaterFade = 1.0 - vectorBlend;
-
+  
     this.vectorContainer.alpha = vectorBlend;
     this.vectorContainer.visible = vectorBlend > 0.01;
+  
+    // Disable additional static hillshade overlays.
+    this.hillshadeOverlay.alpha = 0;
+    this.hillshadeOverlay.visible = false;
 
-    this.hillshadeOverlay.alpha =
-      vectorBlend * 0.50 * reliefFade;
-
-    this.hillshadeOverlay.visible =
-      this.hillshadeOverlay.alpha > 0.01;
-
-    if (this.normalHillshade && this.elevMeta) {
-      const { x_off, y_off, norm_w, norm_h } = this.elevMeta;
-      this.normalHillshade.position.set(x_off * sceneW, y_off * sceneH);
-      this.normalHillshade.width = norm_w * sceneW;
-      this.normalHillshade.height = norm_h * sceneH;
-      this.normalHillshade.alpha =
-        vectorBlend * 0.65 * reliefFade;
-
-      this.normalHillshade.visible =
-        this.normalHillshade.alpha > 0.01;
+    if (this.normalHillshade) {
+      this.normalHillshade.alpha = 0;
+      this.normalHillshade.visible = false;
     }
-
-    const tacticalFade = Math.max(0.28, Math.min(1, 1 - (rawZoom - 6.2) / 2.2));
+  
+    const tacticalFade = Math.max(
+      0.28,
+      Math.min(1, 1 - (rawZoom - 6.2) / 2.2)
+    );
+  
     this._baseMistAlpha = tacticalFade * 0.45;
     this._baseMistAlphaB = tacticalFade * 0.38;
-    this._baseSmokeAlpha = Math.max(0.5, tacticalFade * 0.8);
-
+  
+    this._baseSmokeAlpha = Math.max(
+      0.5,
+      tacticalFade * 0.8
+    );
+  
     this.mistContainer.visible = this.state.showMist;
     this.mistContainerB.visible = this.state.showMist;
     this.smokeContainer.visible = this.state.showSmoke;
-    this.shadowContainer.visible = this.state.showShadows && tacticalFade > 0.30;
-    this.shadowContainer.alpha = tacticalFade * 0.85;
+  
+    // Fade planetary shadows into local terrain relief.
+    const shadowFade = 1.0 - localReliefBlend;
 
-    const showBuildings = rawZoom >= 5.5;
-    for (const tile of canvas.tiles.placeables) {
-      if (tile.document.getFlag("levels", "rangeBottom") !== undefined) {
-        tile.visible = showBuildings;
-      }
+    this.shadowContainer.visible =
+      this.state.showShadows && shadowFade > 0.01;
+
+    this.shadowContainer.alpha = shadowFade * 0.85;
+  
+    this.updatePlaceableCulling(bounds);
+  
+    this.updateSolarLighting(sceneW, sceneH);
+  
+    this.renderVisibleTiles(z, sceneW, sceneH, bounds);
+  
+    if (vectorBlend > 0.01) {
+      this.renderVisibleVectors(
+        sceneW,
+        sceneH,
+        bounds,
+        rawZoom
+      );
     }
 
-    this.updateSolarLighting(sceneW, sceneH);
-    this.renderVisibleTiles(z, sceneW, sceneH, bounds);
-    if (vectorBlend > 0.01) {
-      this.renderVisibleVectors(sceneW, sceneH, bounds, rawZoom);
+    this.terrainDetail?.update?.(
+      bounds,
+      sceneW,
+      sceneH,
+      atlasWrapX(),
+      vectorBlend
+    );
+
+    if (this.state.showSlope) {
+      this.updateTerrainReadout(bounds.cx, bounds.cy);
     }
   }
 
@@ -2274,16 +2603,17 @@ class WorldAtlasEngine {
         return t;
       };
       this.biomeTextures = {
-        croft: loadTex("tex_croft.png"),
-        forest: loadTex("tex_forest.png"),
-        crimson: loadTex("tex_crimson.png"),
+        croft: loadTex("tex_croft_v2.png"),
+        forest: loadTex("tex_forest_v2.png"),
+        crimson: loadTex("tex_crimson_v2.png"),
         sea: loadTex("tex_sea.png")
       };
     }
 
-    const BRUSH_SCALE = 100000.0;//24.0;
+    const BRUSH_SCALE = 1000.0;
 
-    const texScale = BRUSH_SCALE * (canvas.grid.size / 100);
+    const texScale =
+      BRUSH_SCALE * (canvas.grid.size / 100);
 
     const texMatrix = new PIXI.Matrix().scale(
       texScale,
@@ -2446,7 +2776,8 @@ class WorldAtlasEngine {
       texture,
       fillColor = null,
       fillAlpha = 1.0,
-      smooth = false
+      smooth = false,
+      matrixOverride = null
     ) => {
       if (!list) return;
     
@@ -2470,8 +2801,11 @@ class WorldAtlasEngine {
           if (texture) {
             g.beginTextureFill({
               texture,
-              matrix: texture === this.biomeTextures.sea ? 
-                seaMatrix : texMatrix,
+              matrix: matrixOverride ?? (
+                texture === this.biomeTextures.sea
+                  ? seaMatrix
+                  : texMatrix
+                ),
               color: fillColor ?? 0xffffff,
               alpha: fillAlpha
             });
@@ -2507,9 +2841,9 @@ class WorldAtlasEngine {
     const shoreBlend =
       shoreT * shoreT * (3 - 2 * shoreT);
 
-    if (shoreBlend < 0.5) {
+    /*if (shoreBlend < 0.5) {
       drawNoisyCoastalWaves(this.vectors.coastlines);
-    }
+    }*/
 
     if (shoreBlend < 1) {
       drawStroke(
@@ -2529,16 +2863,89 @@ class WorldAtlasEngine {
       );
     }
 
-    drawCleanFill(
+    const brushMatrix = (brushScale) => {
+      const scale =
+        brushScale * (canvas.grid.size / 100);
+    
+      return new PIXI.Matrix().scale(scale, scale);
+    };
+    
+    const regionalMatrix = brushMatrix(100);
+    const localMatrix = brushMatrix(5);
+    
+    const lodBlend = (start, end) => {
+      const t = Math.max(
+        0,
+        Math.min(
+          1,
+          (gridScreenPx - start) / (end - start)
+        )
+      );
+    
+      return t * t * (3 - 2 * t);
+    };
+    
+    const regionalBlend = lodBlend(0.35, 2.0);
+    const localBlend = lodBlend(6, 18);
+    
+    const fromMatrix = localBlend > 0
+      ? regionalMatrix
+      : texMatrix;
+    
+    const toMatrix = localBlend > 0
+      ? localMatrix
+      : regionalMatrix;
+    
+    const blend = localBlend > 0
+      ? localBlend
+      : regionalBlend;
+    
+    const drawBiomeFill = (
+      list,
+      texture,
+      smooth = false
+    ) => {
+      const terrainTint = 0xd0d0d0;
+
+      if (blend >= 0.999) {
+        drawCleanFill(
+          list, texture, terrainTint,
+          1, smooth, toMatrix
+        );
+        return;
+      }
+
+      drawCleanFill(
+        list, texture, terrainTint,
+        1, smooth, fromMatrix
+      );
+
+      if (blend > 0.001) {
+        drawCleanFill(
+          list, texture, terrainTint,
+          blend, smooth, toMatrix
+        );
+      }
+    };
+    
+    drawBiomeFill(
       this.vectors.coastlines,
       this.biomeTextures.croft,
-      null,
-      1.0,
+      true
+    );
+    
+    drawBiomeFill(
+      this.vectors.biomes?.forest,
+      this.biomeTextures.forest,
+      true
+    );
+    
+    drawBiomeFill(
+      this.vectors.biomes?.crimson_stone,
+      this.biomeTextures.crimson,
       true
     );
 
-    drawCleanFill(this.vectors.biomes?.forest, this.biomeTextures.forest, null, 1.0);
-    drawCleanFill(this.vectors.biomes?.crimson_stone, this.biomeTextures.crimson, null, 1.0);
     drawCleanFill(this.vectors.biomes?.polar_salt, null, 0xd4cfc5, 0.88);
 
     const bandStyles = [
@@ -2548,23 +2955,83 @@ class WorldAtlasEngine {
       { key: "1200", color: 0xb8a67f, alpha: 0.26 },
       { key: "2200", color: 0xd1c29d, alpha: 0.32 }
     ];
+
+    const bandFade = Math.max(
+      0,
+      Math.min(1, (10.0 - rawZoom) / 2.5)
+    );
+
     for (const b of bandStyles) {
       drawCleanFill(
         this.vectors.elevation_bands?.[b.key],
         null,
         b.color,
-        b.alpha,
+        b.alpha * bandFade * 0.30,
         true
       );
     }
 
-    drawCleanFill(
-      this.vectors.rivers,
-      this.biomeTextures.sea,
-      0xd6e8df,
-      1.0,
-      true
-    );
+    const contourFade = this.state.showSlope
+      ? 1
+      : 1 - lodBlend(0.5, 2.0);
+
+    if (contourFade > 0.01) {
+
+      const contourSets =
+        this.contours ??
+        this.vectors.elevation_bands ??
+        {};
+
+      for (const [level, paths] of Object.entries(
+        contourSets
+      )) {
+
+        const major = Number(level) % 500 === 0;
+
+        g.lineStyle(
+          (major ? 1.4 : 0.8) / bounds.scale,
+          0x49382d,
+          (this.state.showSlope ? 0.85 : 0.20)
+            * contourFade
+        );
+
+        for (const original of paths) {
+
+          if (
+            !original ||
+            original.length < 3 ||
+            !polyOverlapsView(original)
+          ) continue;
+
+          const first = original[0];
+          const last = original[original.length - 1];
+
+          const closed =
+            first[0] === last[0] &&
+            first[1] === last[1];
+
+          const points = closed
+            ? this.smoothVectorRing(original)
+            : original;
+
+          g.moveTo(
+            points[0][0] * sceneW,
+            points[0][1] * sceneH
+          );
+
+          for (let i = 1; i < points.length; i++) {
+            g.lineTo(
+              points[i][0] * sceneW,
+              points[i][1] * sceneH
+            );
+          }
+
+          if (closed) g.closePath();
+        }
+      }
+
+      g.lineStyle(0);
+    }
     
     if (shoreBlend < 1) {
       drawStroke(
@@ -2583,6 +3050,115 @@ class WorldAtlasEngine {
         0.45 * shoreBlend
       );
     }
+
+    // Fade in tactical river details
+    const riverFade = Math.max(
+      0,
+      Math.min(1, (gridScreenPx - 0.8) / 6)
+    );
+
+    // Natural earthen riverbanks
+    if (riverFade > 0.01) {
+      drawStroke(
+        this.vectors.rivers,
+        gridScreenPx * 0.8,
+        0x806b45,
+        0.75 * riverFade
+      );
+    }
+
+    // Base river water with smoothed geometry
+    drawCleanFill(
+      this.vectors.rivers,
+      this.biomeTextures.sea,
+      null,
+      1.0,
+      true
+    );
+
+    // Local water material
+    if (riverFade > 0.01) {
+      const riverTextureScale = canvas.grid.size * 0.10;
+
+      const riverMatrix = new PIXI.Matrix().scale(
+        riverTextureScale,
+        riverTextureScale
+      );
+
+      drawCleanFill(
+        this.vectors.rivers,
+        this.biomeTextures.sea,
+        null,
+        0.80 * riverFade,
+        true,
+        riverMatrix
+      );
+
+      // Shallow water
+      drawCleanFill(
+        this.vectors.river_shallows,
+        null,
+        0x719b98,
+        0.25 * riverFade,
+        true
+      );
+
+      // Deeper central channels
+      drawCleanFill(
+        this.vectors.river_channels,
+        null,
+        0x233b48,
+        0.35 * riverFade,
+        true
+      );
+    }
+  }
+
+  updateTerrainReadout(x, y) {
+    const elevation = this.getElevationAt(x, y, true);
+    const terrain = this.getTerrainSlopeAt(x, y);
+
+    const el = document.getElementById("wa-elev-readout");
+    const slopeEl = document.getElementById("wa-slope-readout");
+
+    if (el) {
+      el.textContent = Number.isFinite(elevation)
+        ? `${Math.round(elevation).toLocaleString()} ft`
+        : "—";
+    }
+
+    if (!slopeEl) return;
+
+    if (!terrain) {
+      slopeEl.textContent = "Unknown / water";
+      slopeEl.style.color = "#aaaaaa";
+      return;
+    }
+
+    const grade = terrain.grade;
+
+    let label;
+    let color;
+
+    if (grade < 5) {
+      label = "Level";
+      color = "#8fc88c";
+    } else if (grade < 15) {
+      label = "Gentle";
+      color = "#e1ca75";
+    } else if (grade < 30) {
+      label = "Steep";
+      color = "#e5a15b";
+    } else {
+      label = "Very steep";
+      color = "#e87972";
+    }
+
+    slopeEl.textContent =
+      `${grade.toFixed(1)}% ` +
+      `(${terrain.degrees.toFixed(1)}°) — ${label}`;
+
+    slopeEl.style.color = color;
   }
 
   buildHUD() {
@@ -2594,10 +3170,17 @@ class WorldAtlasEngine {
         <span><strong>Elevation:</strong> <span id="wa-elev-readout">0 ft</span></span>
         <span><strong>Sun:</strong> <span id="wa-hour-readout">16:30</span></span>
       </div>
+      <div class="wa-row">
+        <span>
+          <strong>Grade:</strong>
+          <span id="wa-slope-readout">—</span>
+        </span>
+      </div>
       <div class="wa-controls">
         <button id="wa-btn-mist" class="active">Mist</button>
         <button id="wa-btn-smoke" class="active">Smoke</button>
         <button id="wa-btn-shadows" class="active">Shadows</button>
+        <button id="wa-btn-slope">Survey</button>
         <button id="wa-btn-time" class="active">Pause Time</button>
       </div>
     `;
@@ -2635,7 +3218,7 @@ class WorldAtlasEngine {
     toggleBtn("wa-btn-mist", "showMist");
     toggleBtn("wa-btn-smoke", "showSmoke");
     toggleBtn("wa-btn-shadows", "showShadows");
-
+    toggleBtn("wa-btn-slope", "showSlope");
     
     const timeButton =
       document.getElementById("wa-btn-time");
@@ -2659,13 +3242,13 @@ class WorldAtlasEngine {
     updateTimeButton();
 
 
-    canvas.stage.on("pointermove", (ev) => {
-      const pos = ev.data.getLocalPosition(canvas.primary);
-      const elev = this.getElevationAt(pos.x, pos.y);
-      const nx = (pos.x / canvas.scene.dimensions.width).toFixed(3);
-      const ny = (pos.y / canvas.scene.dimensions.height).toFixed(3);
-      const el = document.getElementById("wa-elev-readout");
-      if (el) el.textContent = `${elev >= 0 ? "+" : ""}${elev.toLocaleString()} ft (${nx}, ${ny})`;
+    canvas.stage.on("pointermove", ev => {
+      if (this.state.showSlope) return;
+      if (!this.rootContainer || this.rootContainer.destroyed) return;
+
+      const pos = ev.data.getLocalPosition(this.rootContainer);
+
+      this.updateTerrainReadout(pos.x, pos.y);
     });
   }
 }
@@ -2816,6 +3399,26 @@ Hooks.once("ready", async () => {
 
 Hooks.on("canvasReady", () => {
   if (atlas.vectors) atlas.mountToCanvas();
+});
+
+for (const event of [
+  "drawToken",
+  "refreshToken",
+  "controlToken",
+  "drawWall",
+  "refreshWall",
+  "controlWall"
+]) {
+  Hooks.on(event, () => {
+      atlas.schedulePlaceableCulling();
+  });
+}
+
+Hooks.on("canvasTearDown", () => {
+  atlas.restorePlaceableCulling();
+
+  atlas.terrainDetail?.destroy();
+  atlas.terrainDetail = null;
 });
 
 Hooks.on("preUpdateToken", (tokenDoc, change) => {

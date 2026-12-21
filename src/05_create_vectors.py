@@ -23,13 +23,23 @@ WORK_WIDTH = 8192                  # Full native 8K extraction (4x sharper coves
 SIMPLIFY_TOLERANCE_PX = 0.55       # Tight tolerance preserves fine coastal crags & narrow peninsulas
 MIN_POLYGON_POINTS = 5             # Keeps even the smallest rocky islets
 
-def mask_to_normalized_polygons(mask_float, level, transform_params, tolerance_px=0.55, is_closed=True):
-    """
+def mask_to_normalized_polygons(
+    mask_float,
+    level,
+    transform_params,
+    tolerance_px=0.55,
+    is_closed=True,
+    fully_connected="low"
+):    """
     Extracts high-resolution sub-pixel contours via marching squares, simplifies with
     tight Douglas-Peucker tolerance, and maps into [0.0..1.0] square tile-pyramid space.
     """
     x_off, y_off, scale_x, scale_y = transform_params
-    raw_contours = find_contours(mask_float, level=level)
+    raw_contours = find_contours(
+        mask_float,
+        level=level,
+        fully_connected=fully_connected
+    )
     polygons = []
 
     for cnt in raw_contours:
@@ -59,8 +69,8 @@ def main():
         elev = src.read(1, out_shape=(h, w), resampling=Resampling.bilinear).astype(np.float32)
 
     with rasterio.open(HYDRO_TIF) as src:
-        hydro = src.read(1, out_shape=(h, w), resampling=Resampling.bilinear).astype(np.float32)
-
+        hydro = src.read(1)
+    
     biomes = cv2.imread(BIOMES_PNG, cv2.IMREAD_COLOR)
     if biomes is None:
         raise FileNotFoundError(f"Could not find '{BIOMES_PNG}'.")
@@ -90,8 +100,32 @@ def main():
         print(f"    -> {int(elev_step)}ft: {len(polys)} polygons")
 
     print("3/4 Extracting high-detail vector river channels & tributaries...")
-    river_smooth = gaussian_filter((hydro == 1).astype(np.float32), sigma=0.55)
-    rivers = mask_to_normalized_polygons(river_smooth, level=0.32, transform_params=t_params, tolerance_px=0.55)
+    
+    rh, rw = hydro.shape
+    rmax = float(max(rw, rh))
+
+    river_params = (
+        (1.0 - rw / rmax) * 0.5,
+        (1.0 - rh / rmax) * 0.5,
+        1.0 / rmax,
+        1.0 / rmax
+    )
+
+    river_smooth = gaussian_filter(
+        (hydro == 1).astype(np.float32),
+        sigma=0.35
+    )
+
+    rivers = mask_to_normalized_polygons(
+        river_smooth,
+        level=0.80,
+        transform_params=river_params,
+        tolerance_px=0.12,
+        fully_connected="high"
+    )
+
+    del river_smooth, hydro
+    
     print(f"    -> {len(rivers)} river polygons extracted.")
 
     print("4/4 Extracting biome boundaries...")

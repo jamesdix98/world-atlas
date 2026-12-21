@@ -22,8 +22,8 @@ OUTPUT_HYDRO_MASK = "hydro_mask.tif"
 OUTPUT_PREVIEW = "preview_hydro.png"
 
 # River & Lake Tuning
-RIVER_ACCUMULATION_THRESHOLD = 100         # Lower = more tributaries/streams; Higher = only major rivers
-MAX_RIVER_WIDTH_PX = 5.0                   # Widens major rivers near the coast
+RIVER_ACCUMULATION_THRESHOLD = 80
+MAJOR_RIVER_ACCUMULATION = 4000
 LAKE_DARKNESS_THRESHOLD = 210              # Captures drawn lakes from water.pdf
 MIN_LAKE_AREA_PX = 140                     # Keeps real lakes, ignores tiny background speckles
 
@@ -60,10 +60,6 @@ def extract_lakes_from_pdf(pdf_path, crop_cfg, elev_grid):
             lake_mask[labels == lbl] = 1
 
     return lake_mask
-
-RIVER_ACCUMULATION_THRESHOLD = 180
-MAX_RIVER_WIDTH_PX = 5.5
-
 
 def compute_d8_rivers(elev_grid, lake_mask):
     """
@@ -130,20 +126,37 @@ def compute_d8_rivers(elev_grid, lake_mask):
             if 0 <= ny < h and 0 <= nx < w:
                 acc[ny, nx] += acc[y, x]
 
-    river_skel = (acc >= RIVER_ACCUMULATION_THRESHOLD) & land & (lake_mask == 0)
-    river_mask = np.zeros((h, w), dtype=np.uint8)
+        river_skel = (
+        (acc >= RIVER_ACCUMULATION_THRESHOLD)
+        & land
+        & (lake_mask == 0)
+    )
 
-    log_acc = np.zeros_like(acc)
-    log_acc[river_skel] = np.log10(acc[river_skel] / RIVER_ACCUMULATION_THRESHOLD + 1.0)
-    max_log = max(0.1, float(log_acc.max()))
+    # Small rivers remain one raster pixel wide.
+    river_mask = river_skel.astype(np.uint8)
 
-    rys, rxs = np.where(river_skel)
-    for y, x in zip(rys, rxs):
-        radius = int(round(1 + (log_acc[y, x] / max_log) * (MAX_RIVER_WIDTH_PX - 1)))
-        cv2.circle(river_mask, (int(x), int(y)), max(1, radius // 2), 1, -1)
+    # Only widen substantial rivers.
+    major_rivers = (
+        river_skel
+        & (acc >= MAJOR_RIVER_ACCUMULATION)
+    ).astype(np.uint8)
 
-    river_mask = cv2.GaussianBlur(river_mask.astype(np.float32), (3, 3), 0)
-    river_mask = (river_mask > 0.35).astype(np.uint8) & land & (lake_mask == 0)
+    kernel = cv2.getStructuringElement(
+        cv2.MORPH_ELLIPSE,
+        (3, 3)
+    )
+
+    widened_major = cv2.dilate(
+        major_rivers,
+        kernel,
+        iterations=1
+    )
+
+    river_mask = (
+        np.maximum(river_mask, widened_major)
+        & land
+        & (lake_mask == 0)
+    ).astype(np.uint8)
 
     return river_mask, acc
 
