@@ -1,4 +1,5 @@
 import { AtlasTerrainDetail } from "./atlas-terrain-detail.js";
+import { AtlasClock } from "./atlas-clock.js";
 
 const MODULE_ID = "world-atlas";
 const ASSET_ROOT = `modules/${MODULE_ID}/src`;
@@ -725,6 +726,7 @@ class WorldAtlasEngine {
     this.highClouds = [];
     this.birdFlocks = [];
     this.solarFilter = null;
+    this.clock = new AtlasClock(AUTO_TIME_SECONDS);
 
     this.state = {
       showMist: true,
@@ -1310,6 +1312,11 @@ class WorldAtlasEngine {
 
     canvas.primary.addChild(this.rootContainer);
 
+    this.state.simulatedHour = this.clock.sync(
+      this.state.simulatedHour,
+      true
+    );
+
     this.buildHUD();
     canvas.app.ticker.remove(this.onTick, this);
     canvas.app.ticker.add(this.onTick, this);
@@ -1350,35 +1357,50 @@ class WorldAtlasEngine {
       this.state.driftTime = 0;
     }
 
-    // Continuous planetary clock
-    if (this.state.autoTime && canvas?.scene &&
-        this.rootContainer) {
+    // Calendaria-controlled planetary clock.
+    if (
+      canvas?.scene &&
+      this.rootContainer &&
+      !this.rootContainer.destroyed
+    ) {
+      const previousHour =
+          this.state.simulatedHour;
 
-      this.state.simulatedHour = (
-        this.state.simulatedHour +
-        dt * (24 / AUTO_TIME_SECONDS)
-      ) % 24;
-
-      const sceneW = canvas.scene.dimensions.width;
-      const sceneH = canvas.scene.dimensions.height;
-
-      this.updateSolarLighting(sceneW, sceneH);
-
-      // Update HUD clock
-      const totalMinutes = Math.floor(
-        this.state.simulatedHour * 60
+      this.state.simulatedHour = this.clock.tick(
+          previousHour,
+          dt,
+          this.state.autoTime
       );
+
+      if (this.state.simulatedHour !== previousHour) {
+          const { width, height } =
+              canvas.scene.dimensions;
+
+          this.updateSolarLighting(width, height);
+      }
+
+      // Display the authoritative calendar time.
+      const displayHour =
+          this.clock.linked &&
+          Number.isFinite(this.clock.targetHour)
+              ? this.clock.targetHour
+              : this.state.simulatedHour;
+
+      const totalMinutes =
+          Math.floor(displayHour * 60 + 0.000001) % 1440;
 
       const hh = Math.floor(totalMinutes / 60);
       const mm = totalMinutes % 60;
 
-      const readout =
-        document.getElementById("wa-hour-readout");
+      const label =
+          String(hh).padStart(2, "0") + ":" +
+          String(mm).padStart(2, "0");
 
-      if (readout) {
-        readout.textContent =
-          `${String(hh).padStart(2, "0")}:` +
-          `${String(mm).padStart(2, "0")}`;
+      const readout =
+          document.getElementById("wa-hour-readout");
+
+      if (readout && readout.textContent !== label) {
+          readout.textContent = label;
       }
     }
 
@@ -1576,11 +1598,16 @@ class WorldAtlasEngine {
     const nightWidth = sceneW * 0.94;
     const nightHeight = sceneH * 1.75;
   
+    const flareDurationMinutes = 5;
+    const halfDuration = flareDurationMinutes / 120;
+
     const noonDist = Math.abs(h - 12.0);
-  
-    const noonBoost = Math.exp(
-      -Math.pow(noonDist / 2.5, 2)
-    );
+
+    const noonBoost = noonDist < halfDuration
+      ? 0.5 + 0.5 * Math.cos(
+          Math.PI * noonDist / halfDuration
+        )
+      : 0;
   
     const flareWidth = sceneW * 0.92;
     const flareHeight = sceneH * 1.05;
@@ -1597,10 +1624,17 @@ class WorldAtlasEngine {
     );
 
     const flareBlend =
-        flareT * flareT * (3 - 2 * flareT);
+      flareT * flareT * (3 - 2 * flareT);
 
-    const flareAlpha =
-        0.58 - flareBlend * 0.36;
+      const baseFlareAlpha = 0.58 - flareBlend * 0.36;
+
+      const middayFlareAlpha =
+          noonBoost * (0.35 - flareBlend * 0.20);
+      
+      const flareAlpha = Math.min(
+          1.0,
+          baseFlareAlpha + middayFlareAlpha
+      );
   
     const nightCopies = [
       this.nightShadowB,
@@ -3223,20 +3257,35 @@ class WorldAtlasEngine {
     const timeButton =
       document.getElementById("wa-btn-time");
 
-    const updateTimeButton = () => {
-      timeButton.textContent = this.state.autoTime
-        ? "Pause Time"
-        : "Resume Time";
+      const updateTimeButton = () => {
 
-      timeButton.classList.toggle(
-        "active",
-        this.state.autoTime
-      );
+        const linked = this.clock.linked;
+    
+        timeButton.disabled = linked;
+    
+        timeButton.textContent = linked
+            ? "Calendaria"
+            : this.state.autoTime
+                ? "Pause Demo"
+                : "Resume Demo";
+    
+        timeButton.title = linked
+            ? "Use Calendaria to advance or pause world time"
+            : "Local demonstration clock";
+    
+        timeButton.classList.toggle(
+            "active",
+            linked || this.state.autoTime
+        );
     };
-
+    
     timeButton.addEventListener("click", () => {
-      this.state.autoTime = !this.state.autoTime;
-      updateTimeButton();
+    
+        if (this.clock.linked) return;
+    
+        this.state.autoTime = !this.state.autoTime;
+    
+        updateTimeButton();
     });
 
     updateTimeButton();
@@ -3254,6 +3303,18 @@ class WorldAtlasEngine {
 }
 
 const atlas = new WorldAtlasEngine();
+
+Hooks.on("updateWorldTime", () => {
+  atlas.clock.invalidate();
+});
+
+Hooks.on("calendaria.ready", () => {
+  atlas.clock.invalidate();
+});
+
+Hooks.on("calendaria.calendarSwitched", () => {
+  atlas.clock.invalidate();
+});
 
 let atlasCameraPatched = false;
 
