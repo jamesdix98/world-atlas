@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "coordinate_space": "raster_uv",
+  "void_exclusion": {
+    "uv": [
+      0.5,
+      0.51
+    ],
+    "radius_uv": [
+      0.12,
+      0.3
+    ],
+    "status": "provisional_extent"
+  },
+  "trade": [
+    {
+      "from": 8,
+      "to": 9,
+      "kind": "protected_trade",
+      "cargo": [
+        "food",
+        "livestock"
+      ]
+    },
+    {
+      "from": 9,
+      "to": 7,
+      "kind": "protected_trade",
+      "cargo": [
+        "food",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 7,
+      "kind": "trade",
+      "cargo": [
+        "timber",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 4,
+      "to": 7,
+      "kind": "trade",
+      "cargo": [
+        "timber",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 5,
+      "to": 7,
+      "kind": "trade",
+      "cargo": [
+        "timber",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "kind": "trade",
+      "cargo": [
+        "timber",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 10,
+      "to": 8,
+      "kind": "trade",
+      "cargo": [
+        "fish",
+        "seaweed",
+        "food"
+      ]
+    },
+    {
+      "from": 11,
+      "to": 7,
+      "kind": "trade",
+      "cargo": [
+        "fish",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 11,
+      "to": 8,
+      "kind": "trade",
+      "cargo": [
+        "fish",
+        "food"
+      ]
+    },
+    {
+      "from": 1,
+      "to": 8,
+      "kind": "trade",
+      "cargo": [
+        "salt",
+        "food"
+      ]
+    },
+    {
+      "from": 1,
+      "to": 7,
+      "kind": "trade",
+      "cargo": [
+        "salt",
+        "manufactured_goods"
+      ]
+    },
+    {
+      "from": 1,
+      "to": 11,
+      "kind": "trade",
+      "cargo": [
+        "salt",
+        "fish"
+      ]
+    },
+    {
+      "from": 3,
+      "to": 2,
+      "kind": "pilgrimage",
+      "cargo": []
+    },
+    {
+      "from": 11,
+      "to": 12,
+      "kind": "restricted",
+      "cargo": [],
+      "note": "Potential foreign access only; not regular trade"
+    }
+  ],
+  "notes": "Trade links are suggested, not established treaties or cargo volumes. Ordinary sailing avoids provisional Void Sea ellipse and authored smoke circles. No shipping-time or wind simulation yet."
+}

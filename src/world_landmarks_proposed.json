@@ -1,0 +1,58 @@
+{
+  "coordinate_space": "raster_uv",
+  "status": "approximate_needs_review",
+  "settlements": [
+    {
+      "name": "Upper Brythos",
+      "nation_id": 7,
+      "kind": "platform_city",
+      "uv": [
+        0.292,
+        0.456
+      ]
+    },
+    {
+      "name": "Khordall canal capital",
+      "nation_id": 8,
+      "kind": "canal_city",
+      "uv": [
+        0.1824,
+        0.6567
+      ]
+    }
+  ],
+  "terrain_features": [
+    {
+      "name": "Khordall canal",
+      "kind": "canal",
+      "points": [
+        [
+          0.1803,
+          0.6582
+        ],
+        [
+          0.1845,
+          0.6552
+        ]
+      ],
+      "status": "approximate_confirm_entrances"
+    },
+    {
+      "name": "Brythos obsidian mining island",
+      "kind": "mine",
+      "uv": [
+        0.367,
+        0.398
+      ]
+    },
+    {
+      "name": "Void Sea",
+      "kind": "forbidden_trade_region",
+      "uv": [
+        0.5,
+        0.5
+      ],
+      "status": "extent_not_defined"
+    }
+  ]
+}

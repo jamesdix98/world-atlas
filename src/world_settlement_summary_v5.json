@@ -1,0 +1,338 @@
+{
+  "total_sites": 384,
+  "rules": [
+    {
+      "nation_id": 12,
+      "nation": "The Deadlands",
+      "kind": "hidden_capital",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 1,
+      "nation": "Salt Plains",
+      "kind": "salt_export_port",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 1,
+      "nation": "Salt Plains",
+      "kind": "salt_mine_camp",
+      "target": 11,
+      "placed": 11,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 2,
+      "nation": "Watcher's Hallow",
+      "kind": "pilgrimage_complex",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 3,
+      "nation": "Mpingo",
+      "kind": "tree_city",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 3,
+      "nation": "Mpingo",
+      "kind": "timber_harbour",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 3,
+      "nation": "Mpingo",
+      "kind": "tree_community",
+      "target": 5,
+      "placed": 5,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 4,
+      "nation": "Padauk",
+      "kind": "tree_city",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 4,
+      "nation": "Padauk",
+      "kind": "timber_harbour",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 4,
+      "nation": "Padauk",
+      "kind": "tree_community",
+      "target": 3,
+      "placed": 3,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 5,
+      "nation": "Amaranth",
+      "kind": "tree_city",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 5,
+      "nation": "Amaranth",
+      "kind": "timber_harbour",
+      "target": 4,
+      "placed": 4,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 5,
+      "nation": "Amaranth",
+      "kind": "tree_community",
+      "target": 23,
+      "placed": 23,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 6,
+      "nation": "Avodire",
+      "kind": "tree_city",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 6,
+      "nation": "Avodire",
+      "kind": "timber_harbour",
+      "target": 5,
+      "placed": 5,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 6,
+      "nation": "Avodire",
+      "kind": "tree_community",
+      "target": 29,
+      "placed": 29,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "naval_port",
+      "target": 3,
+      "placed": 0,
+      "shortfall": 3
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "industrial_town",
+      "target": 4,
+      "placed": 0,
+      "shortfall": 4
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "workshop_settlement",
+      "target": 7,
+      "placed": 7,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "fishing_village",
+      "target": 7,
+      "placed": 7,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "export_port",
+      "target": 7,
+      "placed": 7,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "market_town",
+      "target": 17,
+      "placed": 5,
+      "shortfall": 12
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "crofter_village",
+      "target": 80,
+      "placed": 26,
+      "shortfall": 54
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "farmstead",
+      "target": 144,
+      "placed": 129,
+      "shortfall": 15
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "pirate_seat",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "pirate_harbour",
+      "target": 6,
+      "placed": 6,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "crew_cove",
+      "target": 19,
+      "placed": 12,
+      "shortfall": 7
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "hidden_anchorage",
+      "target": 9,
+      "placed": 9,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 10,
+      "nation": "Nori",
+      "kind": "platform_hub",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 10,
+      "nation": "Nori",
+      "kind": "platform_community",
+      "target": 5,
+      "placed": 0,
+      "shortfall": 5
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "wind_trade_port",
+      "target": 8,
+      "placed": 8,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "fishing_village",
+      "target": 27,
+      "placed": 27,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "terrace_hamlet",
+      "target": 22,
+      "placed": 22,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "wind_workshop",
+      "target": 11,
+      "placed": 11,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 12,
+      "nation": "The Deadlands",
+      "kind": "foreign_port",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 12,
+      "nation": "The Deadlands",
+      "kind": "undead_fortress",
+      "target": 3,
+      "placed": 3,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "saheer_port",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "basalt_town",
+      "target": 3,
+      "placed": 3,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "volcanic_community",
+      "target": 8,
+      "placed": 2,
+      "shortfall": 6
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "ancestral_shore",
+      "target": 3,
+      "placed": 0,
+      "shortfall": 3
+    }
+  ],
+  "shortfall": 109,
+  "slope_comparison": {
+    "previous": {
+      "sampled": 449,
+      "median_peak_pct": 8.95,
+      "p90_peak_pct": 46.79
+    },
+    "new": {
+      "sampled": 380,
+      "median_peak_pct": 2.8,
+      "p90_peak_pct": 6.25
+    }
+  }
+}

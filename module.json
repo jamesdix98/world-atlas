@@ -4,28 +4,32 @@
     "description": "Seamless planetary-to-5ft hybrid tile and vector atlas with 5ft elevation movement, drifting mist/smoke, and Calendaria solar shadows.",
     "version": "1.0.0",
     "compatibility": {
-      "minimum": "12",
-      "verified": "13"
+        "minimum": "12",
+        "verified": "13"
     },
     "esmodules": [
-      "scripts/world-atlas.js"
+        "scripts/world-atlas.js",
+        "scripts/atlas-builder.js",
+        "scripts/atlas-explorer.js",
+        "scripts/atlas-generator.js",
+        "scripts/atlas-local-grids.js",
+        "scripts/atlas-settlement.js"
     ],
     "styles": [
-      "styles/world-atlas.css"
+        "styles/world-atlas.css"
     ],
     "relationships": {
-      "recommends": [
-        {
-          "id": "levels",
-          "type": "module",
-          "reason": "Enables multi-story buildings, basements, and caves on top of the world terrain."
-        },
-        {
-          "id": "wall-height",
-          "type": "module",
-          "reason": "Provides 3D wall heights and dynamic building shadows."
-        }
-      ]
+        "recommends": [
+            {
+                "id": "levels",
+                "type": "module",
+                "reason": "Enables multi-story buildings, basements, and caves on top of the world terrain."
+            },
+            {
+                "id": "wall-height",
+                "type": "module",
+                "reason": "Provides 3D wall heights and dynamic building shadows."
+            }
+        ]
     }
-  }
-  
+}

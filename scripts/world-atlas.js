@@ -1312,6 +1312,8 @@ class WorldAtlasEngine {
 
     canvas.primary.addChild(this.rootContainer);
 
+    Hooks.callAll("worldAtlasMounted", this);
+
     this.state.simulatedHour = this.clock.sync(
       this.state.simulatedHour,
       true

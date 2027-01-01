@@ -1,0 +1,62 @@
+{
+  "status": "proposed_navigable_cut_not_built",
+  "authored_points": [
+    [
+      0.1803,
+      0.6582
+    ],
+    [
+      0.1845,
+      0.6552
+    ]
+  ],
+  "points": [
+    [
+      0.1645508,
+      0.6659751
+    ],
+    [
+      0.184082,
+      0.6549101
+    ]
+  ],
+  "shoreline_mouth_uv": [
+    [
+      0.17019314236111113,
+      0.6627785461810358
+    ],
+    [
+      0.18321397569444445,
+      0.6554018749039495
+    ]
+  ],
+  "passage_length_mi": 3.264,
+  "estimated_dry_cut_mi": 2.152,
+  "max_cut_elevation_ft": 482.4,
+  "natural_safe_detour_mi": 58.727,
+  "saved_mi": 55.464,
+  "cost_weighted_miles": 5.016,
+  "planning_grid_ft": 319.9,
+  "requires_engineering_survey": true,
+  "gateway_ids": [
+    "gateway-196",
+    "gateway-197"
+  ],
+  "scheduled_freight_services": [
+    {
+      "route_id": "sea-199",
+      "service": "east_khordall",
+      "from_site": "Khordall — Farmstead 31",
+      "to_site": "Khordall — Farmstead 112",
+      "effort_ratio": 0.127
+    },
+    {
+      "route_id": "sea-200",
+      "service": "strait_exports",
+      "from_site": "Khordall — Farmstead 120",
+      "to_site": "J'Harras — Pirate Seat",
+      "effort_ratio": 0.947
+    }
+  ],
+  "other_shipping_links_using_canal": 3
+}

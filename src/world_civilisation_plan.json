@@ -1,0 +1,1887 @@
+{
+  "version": 1,
+  "coordinate_space": "raster_uv",
+  "world_width_mi": 155.15,
+  "world_height_mi": 109.544384765625,
+  "planning_width": 1024,
+  "planning_height": 723,
+  "settlements": [
+    {
+      "id": "port_city-462-9",
+      "name": "Port City 01",
+      "kind": "port_city",
+      "uv": [
+        0.4516602,
+        0.0131397
+      ],
+      "manual": false,
+      "elevation_ft": 24.0,
+      "grade_pct": 0.5,
+      "island": 8
+    },
+    {
+      "id": "port_city-873-700",
+      "name": "Port City 02",
+      "kind": "port_city",
+      "uv": [
+        0.8530273,
+        0.9688797
+      ],
+      "manual": false,
+      "elevation_ft": 110.0,
+      "grade_pct": 0.2,
+      "island": 431
+    },
+    {
+      "id": "port_city-123-6",
+      "name": "Port City 03",
+      "kind": "port_city",
+      "uv": [
+        0.1206055,
+        0.0089903
+      ],
+      "manual": false,
+      "elevation_ft": 5.0,
+      "grade_pct": 0.1,
+      "island": 1
+    },
+    {
+      "id": "port_city-25-21",
+      "name": "Port City 04",
+      "kind": "port_city",
+      "uv": [
+        0.0249023,
+        0.0297372
+      ],
+      "manual": false,
+      "elevation_ft": 10.0,
+      "grade_pct": 0.3,
+      "island": 0
+    },
+    {
+      "id": "port_city-694-8",
+      "name": "Port City 05",
+      "kind": "port_city",
+      "uv": [
+        0.6782227,
+        0.0117566
+      ],
+      "manual": false,
+      "elevation_ft": 31.0,
+      "grade_pct": 1.0,
+      "island": 9
+    },
+    {
+      "id": "market_town-348-467",
+      "name": "Market Town 01",
+      "kind": "market_town",
+      "uv": [
+        0.340332,
+        0.6466113
+      ],
+      "manual": false,
+      "elevation_ft": 1266.0,
+      "grade_pct": 0.2,
+      "island": 273
+    },
+    {
+      "id": "market_town-287-187",
+      "name": "Market Town 02",
+      "kind": "market_town",
+      "uv": [
+        0.2807617,
+        0.2593361
+      ],
+      "manual": false,
+      "elevation_ft": 187.0,
+      "grade_pct": 0.4,
+      "island": 30
+    },
+    {
+      "id": "market_town-201-266",
+      "name": "Market Town 03",
+      "kind": "market_town",
+      "uv": [
+        0.1967773,
+        0.368603
+      ],
+      "manual": false,
+      "elevation_ft": 99.0,
+      "grade_pct": 0.6,
+      "island": 80
+    },
+    {
+      "id": "market_town-191-298",
+      "name": "Market Town 04",
+      "kind": "market_town",
+      "uv": [
+        0.1870117,
+        0.4128631
+      ],
+      "manual": false,
+      "elevation_ft": 85.0,
+      "grade_pct": 0.6,
+      "island": 80
+    },
+    {
+      "id": "market_town-166-311",
+      "name": "Market Town 05",
+      "kind": "market_town",
+      "uv": [
+        0.1625977,
+        0.4308437
+      ],
+      "manual": false,
+      "elevation_ft": 82.0,
+      "grade_pct": 0.8,
+      "island": 80
+    },
+    {
+      "id": "market_town-123-228",
+      "name": "Market Town 06",
+      "kind": "market_town",
+      "uv": [
+        0.1206055,
+        0.3160443
+      ],
+      "manual": false,
+      "elevation_ft": 66.0,
+      "grade_pct": 0.9,
+      "island": 45
+    },
+    {
+      "id": "market_town-327-184",
+      "name": "Market Town 07",
+      "kind": "market_town",
+      "uv": [
+        0.3198242,
+        0.2551867
+      ],
+      "manual": false,
+      "elevation_ft": 289.0,
+      "grade_pct": 0.7,
+      "island": 30
+    },
+    {
+      "id": "market_town-211-419",
+      "name": "Market Town 08",
+      "kind": "market_town",
+      "uv": [
+        0.206543,
+        0.5802213
+      ],
+      "manual": false,
+      "elevation_ft": 608.0,
+      "grade_pct": 0.8,
+      "island": 217
+    },
+    {
+      "id": "market_town-363-309",
+      "name": "Market Town 09",
+      "kind": "market_town",
+      "uv": [
+        0.3549805,
+        0.4280775
+      ],
+      "manual": false,
+      "elevation_ft": 985.0,
+      "grade_pct": 0.7,
+      "island": 125
+    },
+    {
+      "id": "market_town-139-284",
+      "name": "Market Town 10",
+      "kind": "market_town",
+      "uv": [
+        0.1362305,
+        0.3934993
+      ],
+      "manual": false,
+      "elevation_ft": 104.0,
+      "grade_pct": 1.6,
+      "island": 104
+    },
+    {
+      "id": "market_town-379-347",
+      "name": "Market Town 11",
+      "kind": "market_town",
+      "uv": [
+        0.3706055,
+        0.4806362
+      ],
+      "manual": false,
+      "elevation_ft": 271.0,
+      "grade_pct": 1.5,
+      "island": 182
+    },
+    {
+      "id": "market_town-362-160",
+      "name": "Market Town 12",
+      "kind": "market_town",
+      "uv": [
+        0.3540039,
+        0.2219917
+      ],
+      "manual": false,
+      "elevation_ft": 1240.0,
+      "grade_pct": 0.9,
+      "island": 30
+    },
+    {
+      "id": "village-225-690",
+      "name": "Village 01",
+      "kind": "village",
+      "uv": [
+        0.2202148,
+        0.9550484
+      ],
+      "manual": false,
+      "elevation_ft": 87.0,
+      "grade_pct": 0.7,
+      "island": 426
+    },
+    {
+      "id": "village-653-677",
+      "name": "Village 02",
+      "kind": "village",
+      "uv": [
+        0.6381836,
+        0.9370678
+      ],
+      "manual": false,
+      "elevation_ft": 106.0,
+      "grade_pct": 0.6,
+      "island": 413
+    },
+    {
+      "id": "village-766-433",
+      "name": "Village 03",
+      "kind": "village",
+      "uv": [
+        0.7485352,
+        0.5995851
+      ],
+      "manual": false,
+      "elevation_ft": 981.0,
+      "grade_pct": 1.1,
+      "island": 183
+    },
+    {
+      "id": "village-60-704",
+      "name": "Village 04",
+      "kind": "village",
+      "uv": [
+        0.059082,
+        0.9744122
+      ],
+      "manual": false,
+      "elevation_ft": 672.0,
+      "grade_pct": 0.7,
+      "island": 412
+    },
+    {
+      "id": "village-638-148",
+      "name": "Village 05",
+      "kind": "village",
+      "uv": [
+        0.6235352,
+        0.2053942
+      ],
+      "manual": false,
+      "elevation_ft": 221.0,
+      "grade_pct": 2.3,
+      "island": 12
+    },
+    {
+      "id": "village-799-461",
+      "name": "Village 06",
+      "kind": "village",
+      "uv": [
+        0.7807617,
+        0.6383126
+      ],
+      "manual": false,
+      "elevation_ft": 508.0,
+      "grade_pct": 1.1,
+      "island": 205
+    },
+    {
+      "id": "village-887-168",
+      "name": "Village 07",
+      "kind": "village",
+      "uv": [
+        0.8666992,
+        0.2330567
+      ],
+      "manual": false,
+      "elevation_ft": 820.0,
+      "grade_pct": 0.4,
+      "island": 24
+    },
+    {
+      "id": "village-872-132",
+      "name": "Village 08",
+      "kind": "village",
+      "uv": [
+        0.8520508,
+        0.1832642
+      ],
+      "manual": false,
+      "elevation_ft": 1055.0,
+      "grade_pct": 0.6,
+      "island": 19
+    },
+    {
+      "id": "village-654-234",
+      "name": "Village 09",
+      "kind": "village",
+      "uv": [
+        0.6391602,
+        0.324343
+      ],
+      "manual": false,
+      "elevation_ft": 2271.0,
+      "grade_pct": 3.5,
+      "island": 53
+    },
+    {
+      "id": "village-303-345",
+      "name": "Village 10",
+      "kind": "village",
+      "uv": [
+        0.2963867,
+        0.47787
+      ],
+      "manual": false,
+      "elevation_ft": 233.0,
+      "grade_pct": 3.0,
+      "island": 156
+    },
+    {
+      "id": "village-937-169",
+      "name": "Village 11",
+      "kind": "village",
+      "uv": [
+        0.9155273,
+        0.2344398
+      ],
+      "manual": false,
+      "elevation_ft": 464.0,
+      "grade_pct": 1.0,
+      "island": 31
+    },
+    {
+      "id": "village-325-435",
+      "name": "Village 12",
+      "kind": "village",
+      "uv": [
+        0.3178711,
+        0.6023513
+      ],
+      "manual": false,
+      "elevation_ft": 587.0,
+      "grade_pct": 2.6,
+      "island": 226
+    },
+    {
+      "id": "village-649-292",
+      "name": "Village 13",
+      "kind": "village",
+      "uv": [
+        0.6342773,
+        0.4045643
+      ],
+      "manual": false,
+      "elevation_ft": 1175.0,
+      "grade_pct": 2.1,
+      "island": 105
+    },
+    {
+      "id": "village-124-544",
+      "name": "Village 14",
+      "kind": "village",
+      "uv": [
+        0.121582,
+        0.753112
+      ],
+      "manual": false,
+      "elevation_ft": 642.0,
+      "grade_pct": 1.2,
+      "island": 334
+    },
+    {
+      "id": "village-227-248",
+      "name": "Village 15",
+      "kind": "village",
+      "uv": [
+        0.222168,
+        0.3437068
+      ],
+      "manual": false,
+      "elevation_ft": 88.0,
+      "grade_pct": 0.4,
+      "island": 81
+    },
+    {
+      "id": "village-881-200",
+      "name": "Village 16",
+      "kind": "village",
+      "uv": [
+        0.8608398,
+        0.2773167
+      ],
+      "manual": false,
+      "elevation_ft": 611.0,
+      "grade_pct": 0.4,
+      "island": 44
+    },
+    {
+      "id": "village-878-272",
+      "name": "Village 17",
+      "kind": "village",
+      "uv": [
+        0.8579102,
+        0.3769018
+      ],
+      "manual": false,
+      "elevation_ft": 1060.0,
+      "grade_pct": 2.3,
+      "island": 100
+    },
+    {
+      "id": "village-611-205",
+      "name": "Village 18",
+      "kind": "village",
+      "uv": [
+        0.597168,
+        0.2842324
+      ],
+      "manual": false,
+      "elevation_ft": 1793.0,
+      "grade_pct": 1.4,
+      "island": 41
+    },
+    {
+      "id": "village-365-448",
+      "name": "Village 19",
+      "kind": "village",
+      "uv": [
+        0.3569336,
+        0.620332
+      ],
+      "manual": false,
+      "elevation_ft": 1285.0,
+      "grade_pct": 3.7,
+      "island": 245
+    },
+    {
+      "id": "village-616-238",
+      "name": "Village 20",
+      "kind": "village",
+      "uv": [
+        0.6020508,
+        0.3298755
+      ],
+      "manual": false,
+      "elevation_ft": 52.0,
+      "grade_pct": 1.3,
+      "island": 47
+    },
+    {
+      "id": "village-120-462",
+      "name": "Village 21",
+      "kind": "village",
+      "uv": [
+        0.1176758,
+        0.6396957
+      ],
+      "manual": false,
+      "elevation_ft": 338.0,
+      "grade_pct": 0.6,
+      "island": 258
+    },
+    {
+      "id": "village-860-112",
+      "name": "Village 22",
+      "kind": "village",
+      "uv": [
+        0.840332,
+        0.1556017
+      ],
+      "manual": false,
+      "elevation_ft": 1568.0,
+      "grade_pct": 1.7,
+      "island": 18
+    },
+    {
+      "id": "village-837-460",
+      "name": "Village 23",
+      "kind": "village",
+      "uv": [
+        0.8178711,
+        0.6369295
+      ],
+      "manual": false,
+      "elevation_ft": 495.0,
+      "grade_pct": 0.4,
+      "island": 234
+    },
+    {
+      "id": "village-228-460",
+      "name": "Village 24",
+      "kind": "village",
+      "uv": [
+        0.2231445,
+        0.6369295
+      ],
+      "manual": false,
+      "elevation_ft": 375.0,
+      "grade_pct": 1.2,
+      "island": 250
+    },
+    {
+      "id": "village-205-722",
+      "name": "Village 25",
+      "kind": "village",
+      "uv": [
+        0.2006836,
+        0.9993084
+      ],
+      "manual": false,
+      "elevation_ft": 38.0,
+      "grade_pct": 0.8,
+      "island": 466
+    },
+    {
+      "id": "village-371-374",
+      "name": "Village 26",
+      "kind": "village",
+      "uv": [
+        0.362793,
+        0.5179806
+      ],
+      "manual": false,
+      "elevation_ft": 1459.0,
+      "grade_pct": 2.7,
+      "island": 196
+    },
+    {
+      "id": "village-389-0",
+      "name": "Village 27",
+      "kind": "village",
+      "uv": [
+        0.3803711,
+        0.0006916
+      ],
+      "manual": false,
+      "elevation_ft": 5.0,
+      "grade_pct": 0.0,
+      "island": 6
+    },
+    {
+      "id": "village-299-375",
+      "name": "Village 28",
+      "kind": "village",
+      "uv": [
+        0.2924805,
+        0.5193638
+      ],
+      "manual": false,
+      "elevation_ft": 1249.0,
+      "grade_pct": 2.5,
+      "island": 204
+    },
+    {
+      "id": "village-337-534",
+      "name": "Village 29",
+      "kind": "village",
+      "uv": [
+        0.3295898,
+        0.7392808
+      ],
+      "manual": false,
+      "elevation_ft": 307.0,
+      "grade_pct": 3.1,
+      "island": 336
+    },
+    {
+      "id": "village-251-554",
+      "name": "Village 30",
+      "kind": "village",
+      "uv": [
+        0.2456055,
+        0.7669433
+      ],
+      "manual": false,
+      "elevation_ft": 168.0,
+      "grade_pct": 1.0,
+      "island": 350
+    },
+    {
+      "id": "village-71-470",
+      "name": "Village 31",
+      "kind": "village",
+      "uv": [
+        0.0698242,
+        0.6507607
+      ],
+      "manual": false,
+      "elevation_ft": 285.0,
+      "grade_pct": 2.1,
+      "island": 268
+    },
+    {
+      "id": "village-240-220",
+      "name": "Village 32",
+      "kind": "village",
+      "uv": [
+        0.2348633,
+        0.3049793
+      ],
+      "manual": false,
+      "elevation_ft": 50.0,
+      "grade_pct": 1.7,
+      "island": 50
+    },
+    {
+      "id": "village-803-365",
+      "name": "Village 33",
+      "kind": "village",
+      "uv": [
+        0.784668,
+        0.5055325
+      ],
+      "manual": false,
+      "elevation_ft": 1574.0,
+      "grade_pct": 1.6,
+      "island": 190
+    },
+    {
+      "id": "village-348-372",
+      "name": "Village 34",
+      "kind": "village",
+      "uv": [
+        0.340332,
+        0.5152144
+      ],
+      "manual": false,
+      "elevation_ft": 856.0,
+      "grade_pct": 1.8,
+      "island": 193
+    },
+    {
+      "id": "village-624-227",
+      "name": "Village 35",
+      "kind": "village",
+      "uv": [
+        0.6098633,
+        0.3146611
+      ],
+      "manual": false,
+      "elevation_ft": 1029.0,
+      "grade_pct": 5.3,
+      "island": 57
+    },
+    {
+      "id": "village-261-439",
+      "name": "Village 36",
+      "kind": "village",
+      "uv": [
+        0.2553711,
+        0.6078838
+      ],
+      "manual": false,
+      "elevation_ft": 834.0,
+      "grade_pct": 3.1,
+      "island": 232
+    },
+    {
+      "id": "village-593-229",
+      "name": "Village 37",
+      "kind": "village",
+      "uv": [
+        0.5795898,
+        0.3174274
+      ],
+      "manual": false,
+      "elevation_ft": 1341.0,
+      "grade_pct": 4.1,
+      "island": 61
+    },
+    {
+      "id": "village-229-535",
+      "name": "Village 38",
+      "kind": "village",
+      "uv": [
+        0.2241211,
+        0.7406639
+      ],
+      "manual": false,
+      "elevation_ft": 195.0,
+      "grade_pct": 0.9,
+      "island": 333
+    },
+    {
+      "id": "village-42-122",
+      "name": "Village 39",
+      "kind": "village",
+      "uv": [
+        0.0415039,
+        0.1694329
+      ],
+      "manual": false,
+      "elevation_ft": 212.0,
+      "grade_pct": 1.0,
+      "island": 23
+    },
+    {
+      "id": "village-736-686",
+      "name": "Village 40",
+      "kind": "village",
+      "uv": [
+        0.7192383,
+        0.9495159
+      ],
+      "manual": false,
+      "elevation_ft": 56.0,
+      "grade_pct": 1.5,
+      "island": 433
+    },
+    {
+      "id": "village-156-667",
+      "name": "Village 41",
+      "kind": "village",
+      "uv": [
+        0.152832,
+        0.9232365
+      ],
+      "manual": false,
+      "elevation_ft": 312.0,
+      "grade_pct": 1.5,
+      "island": 414
+    },
+    {
+      "id": "village-754-490",
+      "name": "Village 42",
+      "kind": "village",
+      "uv": [
+        0.7368164,
+        0.6784232
+      ],
+      "manual": false,
+      "elevation_ft": 255.0,
+      "grade_pct": 1.2,
+      "island": 300
+    },
+    {
+      "id": "village-289-648",
+      "name": "Village 43",
+      "kind": "village",
+      "uv": [
+        0.2827148,
+        0.8969571
+      ],
+      "manual": false,
+      "elevation_ft": 390.0,
+      "grade_pct": 1.8,
+      "island": 402
+    },
+    {
+      "id": "village-874-104",
+      "name": "Village 44",
+      "kind": "village",
+      "uv": [
+        0.8540039,
+        0.1445367
+      ],
+      "manual": false,
+      "elevation_ft": 1245.0,
+      "grade_pct": 0.3,
+      "island": 16
+    },
+    {
+      "id": "village-692-246",
+      "name": "Village 45",
+      "kind": "village",
+      "uv": [
+        0.6762695,
+        0.3409405
+      ],
+      "manual": false,
+      "elevation_ft": 1280.0,
+      "grade_pct": 3.9,
+      "island": 78
+    },
+    {
+      "id": "village-122-193",
+      "name": "Village 46",
+      "kind": "village",
+      "uv": [
+        0.1196289,
+        0.2676349
+      ],
+      "manual": false,
+      "elevation_ft": 28.0,
+      "grade_pct": 0.9,
+      "island": 40
+    },
+    {
+      "id": "village-609-252",
+      "name": "Village 47",
+      "kind": "village",
+      "uv": [
+        0.5952148,
+        0.3492393
+      ],
+      "manual": false,
+      "elevation_ft": 1729.0,
+      "grade_pct": 2.0,
+      "island": 72
+    },
+    {
+      "id": "village-347-437",
+      "name": "Village 48",
+      "kind": "village",
+      "uv": [
+        0.3393555,
+        0.6051176
+      ],
+      "manual": false,
+      "elevation_ft": 1276.0,
+      "grade_pct": 2.9,
+      "island": 233
+    },
+    {
+      "id": "village-875-118",
+      "name": "Village 49",
+      "kind": "village",
+      "uv": [
+        0.8549805,
+        0.1639004
+      ],
+      "manual": false,
+      "elevation_ft": 340.0,
+      "grade_pct": 4.3,
+      "island": 17
+    },
+    {
+      "id": "village-615-267",
+      "name": "Village 50",
+      "kind": "village",
+      "uv": [
+        0.6010742,
+        0.3699862
+      ],
+      "manual": false,
+      "elevation_ft": 1530.0,
+      "grade_pct": 2.6,
+      "island": 101
+    },
+    {
+      "id": "village-1009-696",
+      "name": "Village 51",
+      "kind": "village",
+      "uv": [
+        0.9858398,
+        0.9633472
+      ],
+      "manual": false,
+      "elevation_ft": 100.0,
+      "grade_pct": 0.3,
+      "island": 444
+    },
+    {
+      "id": "village-554-692",
+      "name": "Village 52",
+      "kind": "village",
+      "uv": [
+        0.5415039,
+        0.9578147
+      ],
+      "manual": false,
+      "elevation_ft": 16.0,
+      "grade_pct": 0.2,
+      "island": 440
+    },
+    {
+      "id": "village-257-574",
+      "name": "Village 53",
+      "kind": "village",
+      "uv": [
+        0.2514648,
+        0.7946058
+      ],
+      "manual": false,
+      "elevation_ft": 293.0,
+      "grade_pct": 2.5,
+      "island": 371
+    },
+    {
+      "id": "village-427-332",
+      "name": "Village 54",
+      "kind": "village",
+      "uv": [
+        0.4174805,
+        0.4598893
+      ],
+      "manual": false,
+      "elevation_ft": 218.0,
+      "grade_pct": 0.9,
+      "island": 176
+    },
+    {
+      "id": "village-864-293",
+      "name": "Village 55",
+      "kind": "village",
+      "uv": [
+        0.8442383,
+        0.4059474
+      ],
+      "manual": false,
+      "elevation_ft": 1063.0,
+      "grade_pct": 5.6,
+      "island": 135
+    },
+    {
+      "id": "village-306-636",
+      "name": "Village 56",
+      "kind": "village",
+      "uv": [
+        0.2993164,
+        0.8803596
+      ],
+      "manual": false,
+      "elevation_ft": 656.0,
+      "grade_pct": 1.4,
+      "island": 396
+    },
+    {
+      "id": "village-284-444",
+      "name": "Village 57",
+      "kind": "village",
+      "uv": [
+        0.277832,
+        0.6147994
+      ],
+      "manual": false,
+      "elevation_ft": 652.0,
+      "grade_pct": 0.7,
+      "island": 243
+    },
+    {
+      "id": "village-518-642",
+      "name": "Village 58",
+      "kind": "village",
+      "uv": [
+        0.5063477,
+        0.8886584
+      ],
+      "manual": false,
+      "elevation_ft": 22.0,
+      "grade_pct": 0.2,
+      "island": 405
+    },
+    {
+      "id": "village-621-282",
+      "name": "Village 59",
+      "kind": "village",
+      "uv": [
+        0.6069336,
+        0.3907331
+      ],
+      "manual": false,
+      "elevation_ft": 494.0,
+      "grade_pct": 1.6,
+      "island": 122
+    },
+    {
+      "id": "village-710-266",
+      "name": "Village 60",
+      "kind": "village",
+      "uv": [
+        0.6938477,
+        0.368603
+      ],
+      "manual": false,
+      "elevation_ft": 645.0,
+      "grade_pct": 1.4,
+      "island": 103
+    },
+    {
+      "id": "village-341-339",
+      "name": "Village 61",
+      "kind": "village",
+      "uv": [
+        0.3334961,
+        0.4695712
+      ],
+      "manual": false,
+      "elevation_ft": 401.0,
+      "grade_pct": 2.5,
+      "island": 177
+    },
+    {
+      "id": "village-689-338",
+      "name": "Village 62",
+      "kind": "village",
+      "uv": [
+        0.6733398,
+        0.4681881
+      ],
+      "manual": false,
+      "elevation_ft": 775.0,
+      "grade_pct": 2.4,
+      "island": 178
+    },
+    {
+      "id": "village-339-426",
+      "name": "Village 63",
+      "kind": "village",
+      "uv": [
+        0.331543,
+        0.5899032
+      ],
+      "manual": false,
+      "elevation_ft": 289.0,
+      "grade_pct": 1.9,
+      "island": 227
+    },
+    {
+      "id": "village-561-709",
+      "name": "Village 64",
+      "kind": "village",
+      "uv": [
+        0.5483398,
+        0.9813278
+      ],
+      "manual": false,
+      "elevation_ft": 68.0,
+      "grade_pct": 2.0,
+      "island": 458
+    },
+    {
+      "id": "village-839-116",
+      "name": "Village 65",
+      "kind": "village",
+      "uv": [
+        0.8198242,
+        0.1611342
+      ],
+      "manual": false,
+      "elevation_ft": 1369.0,
+      "grade_pct": 2.6,
+      "island": 22
+    },
+    {
+      "id": "village-653-220",
+      "name": "Village 66",
+      "kind": "village",
+      "uv": [
+        0.6381836,
+        0.3049793
+      ],
+      "manual": false,
+      "elevation_ft": 2114.0,
+      "grade_pct": 9.5,
+      "island": 51
+    },
+    {
+      "id": "village-893-251",
+      "name": "Village 67",
+      "kind": "village",
+      "uv": [
+        0.8725586,
+        0.3478562
+      ],
+      "manual": false,
+      "elevation_ft": 217.0,
+      "grade_pct": 1.9,
+      "island": 87
+    },
+    {
+      "id": "village-574-652",
+      "name": "Village 68",
+      "kind": "village",
+      "uv": [
+        0.5610352,
+        0.9024896
+      ],
+      "manual": false,
+      "elevation_ft": 6.0,
+      "grade_pct": 0.2,
+      "island": 409
+    },
+    {
+      "id": "village-601-280",
+      "name": "Village 69",
+      "kind": "village",
+      "uv": [
+        0.5874023,
+        0.3879668
+      ],
+      "manual": false,
+      "elevation_ft": 405.0,
+      "grade_pct": 2.7,
+      "island": 117
+    },
+    {
+      "id": "village-233-309",
+      "name": "Village 70",
+      "kind": "village",
+      "uv": [
+        0.2280273,
+        0.4280775
+      ],
+      "manual": false,
+      "elevation_ft": 50.0,
+      "grade_pct": 1.4,
+      "island": 148
+    },
+    {
+      "id": "village-311-1",
+      "name": "Village 71",
+      "kind": "village",
+      "uv": [
+        0.3041992,
+        0.0020747
+      ],
+      "manual": false,
+      "elevation_ft": 5.0,
+      "grade_pct": 0.1,
+      "island": 2
+    },
+    {
+      "id": "village-130-453",
+      "name": "Village 72",
+      "kind": "village",
+      "uv": [
+        0.1274414,
+        0.6272476
+      ],
+      "manual": false,
+      "elevation_ft": 150.0,
+      "grade_pct": 5.7,
+      "island": 253
+    },
+    {
+      "id": "village-32-722",
+      "name": "Village 73",
+      "kind": "village",
+      "uv": [
+        0.0317383,
+        0.9993084
+      ],
+      "manual": false,
+      "elevation_ft": 17.0,
+      "grade_pct": 1.2,
+      "island": 465
+    },
+    {
+      "id": "village-693-293",
+      "name": "Village 74",
+      "kind": "village",
+      "uv": [
+        0.6772461,
+        0.4059474
+      ],
+      "manual": false,
+      "elevation_ft": 76.0,
+      "grade_pct": 1.0,
+      "island": 119
+    },
+    {
+      "id": "village-770-491",
+      "name": "Village 75",
+      "kind": "village",
+      "uv": [
+        0.7524414,
+        0.6798064
+      ],
+      "manual": false,
+      "elevation_ft": 255.0,
+      "grade_pct": 1.1,
+      "island": 310
+    },
+    {
+      "id": "village-830-481",
+      "name": "Village 76",
+      "kind": "village",
+      "uv": [
+        0.8110352,
+        0.6659751
+      ],
+      "manual": false,
+      "elevation_ft": 315.0,
+      "grade_pct": 3.4,
+      "island": 294
+    },
+    {
+      "id": "village-961-681",
+      "name": "Village 77",
+      "kind": "village",
+      "uv": [
+        0.9389648,
+        0.9426003
+      ],
+      "manual": false,
+      "elevation_ft": 102.0,
+      "grade_pct": 1.3,
+      "island": 425
+    },
+    {
+      "id": "village-499-710",
+      "name": "Village 78",
+      "kind": "village",
+      "uv": [
+        0.487793,
+        0.9827109
+      ],
+      "manual": false,
+      "elevation_ft": 73.0,
+      "grade_pct": 0.3,
+      "island": 462
+    },
+    {
+      "id": "village-673-259",
+      "name": "Village 79",
+      "kind": "village",
+      "uv": [
+        0.6577148,
+        0.3589212
+      ],
+      "manual": false,
+      "elevation_ft": 830.0,
+      "grade_pct": 6.2,
+      "island": 94
+    },
+    {
+      "id": "village-635-285",
+      "name": "Village 80",
+      "kind": "village",
+      "uv": [
+        0.6206055,
+        0.3948824
+      ],
+      "manual": false,
+      "elevation_ft": 934.0,
+      "grade_pct": 3.8,
+      "island": 129
+    },
+    {
+      "id": "village-198-585",
+      "name": "Village 81",
+      "kind": "village",
+      "uv": [
+        0.1938477,
+        0.8098202
+      ],
+      "manual": false,
+      "elevation_ft": 308.0,
+      "grade_pct": 1.5,
+      "island": 385
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-1",
+      "endpoints": [
+        "market_town-287-187",
+        "market_town-327-184"
+      ],
+      "length_mi": 7.253,
+      "points": [
+        [
+          0.2807617,
+          0.2593361
+        ],
+        [
+          0.2817383,
+          0.257953
+        ],
+        [
+          0.2827148,
+          0.2565698
+        ],
+        [
+          0.2836914,
+          0.2551867
+        ],
+        [
+          0.284668,
+          0.2538036
+        ],
+        [
+          0.2856445,
+          0.2538036
+        ],
+        [
+          0.2866211,
+          0.2524205
+        ],
+        [
+          0.2875977,
+          0.2510373
+        ],
+        [
+          0.2885742,
+          0.2496542
+        ],
+        [
+          0.2895508,
+          0.2510373
+        ],
+        [
+          0.2905273,
+          0.2510373
+        ],
+        [
+          0.2915039,
+          0.2510373
+        ],
+        [
+          0.2924805,
+          0.2510373
+        ],
+        [
+          0.293457,
+          0.2510373
+        ],
+        [
+          0.2944336,
+          0.2510373
+        ],
+        [
+          0.2954102,
+          0.2510373
+        ],
+        [
+          0.2963867,
+          0.2524205
+        ],
+        [
+          0.2973633,
+          0.2538036
+        ],
+        [
+          0.2983398,
+          0.2538036
+        ],
+        [
+          0.2993164,
+          0.2538036
+        ],
+        [
+          0.300293,
+          0.2551867
+        ],
+        [
+          0.3012695,
+          0.2565698
+        ],
+        [
+          0.3022461,
+          0.257953
+        ],
+        [
+          0.3032227,
+          0.257953
+        ],
+        [
+          0.3041992,
+          0.257953
+        ],
+        [
+          0.3051758,
+          0.2593361
+        ],
+        [
+          0.3061523,
+          0.2593361
+        ],
+        [
+          0.3071289,
+          0.2593361
+        ],
+        [
+          0.3081055,
+          0.2593361
+        ],
+        [
+          0.309082,
+          0.2593361
+        ],
+        [
+          0.3100586,
+          0.257953
+        ],
+        [
+          0.3110352,
+          0.257953
+        ],
+        [
+          0.3120117,
+          0.2565698
+        ],
+        [
+          0.3129883,
+          0.2551867
+        ],
+        [
+          0.3139648,
+          0.2551867
+        ],
+        [
+          0.3149414,
+          0.2551867
+        ],
+        [
+          0.315918,
+          0.2551867
+        ],
+        [
+          0.3168945,
+          0.2551867
+        ],
+        [
+          0.3178711,
+          0.2538036
+        ],
+        [
+          0.3188477,
+          0.2551867
+        ],
+        [
+          0.3198242,
+          0.2551867
+        ]
+      ]
+    },
+    {
+      "id": "road-2",
+      "endpoints": [
+        "market_town-201-266",
+        "market_town-191-298"
+      ],
+      "length_mi": 5.853,
+      "points": [
+        [
+          0.1967773,
+          0.368603
+        ],
+        [
+          0.1967773,
+          0.3699862
+        ],
+        [
+          0.1977539,
+          0.3713693
+        ],
+        [
+          0.1977539,
+          0.3727524
+        ],
+        [
+          0.1977539,
+          0.3741355
+        ],
+        [
+          0.1987305,
+          0.3755187
+        ],
+        [
+          0.1987305,
+          0.3769018
+        ],
+        [
+          0.1987305,
+          0.3782849
+        ],
+        [
+          0.1977539,
+          0.379668
+        ],
+        [
+          0.1967773,
+          0.3810512
+        ],
+        [
+          0.1967773,
+          0.3824343
+        ],
+        [
+          0.1958008,
+          0.3838174
+        ],
+        [
+          0.1958008,
+          0.3852006
+        ],
+        [
+          0.1958008,
+          0.3865837
+        ],
+        [
+          0.1958008,
+          0.3879668
+        ],
+        [
+          0.1967773,
+          0.3893499
+        ],
+        [
+          0.1967773,
+          0.3907331
+        ],
+        [
+          0.1967773,
+          0.3921162
+        ],
+        [
+          0.1958008,
+          0.3934993
+        ],
+        [
+          0.1948242,
+          0.3948824
+        ],
+        [
+          0.1938477,
+          0.3962656
+        ],
+        [
+          0.1928711,
+          0.3976487
+        ],
+        [
+          0.1918945,
+          0.3990318
+        ],
+        [
+          0.190918,
+          0.4004149
+        ],
+        [
+          0.1899414,
+          0.4017981
+        ],
+        [
+          0.1889648,
+          0.4031812
+        ],
+        [
+          0.1889648,
+          0.4045643
+        ],
+        [
+          0.1889648,
+          0.4059474
+        ],
+        [
+          0.1889648,
+          0.4073306
+        ],
+        [
+          0.1889648,
+          0.4087137
+        ],
+        [
+          0.1889648,
+          0.4100968
+        ],
+        [
+          0.1879883,
+          0.4114799
+        ],
+        [
+          0.1870117,
+          0.4128631
+        ]
+      ]
+    },
+    {
+      "id": "road-3",
+      "endpoints": [
+        "market_town-191-298",
+        "market_town-166-311"
+      ],
+      "length_mi": 4.818,
+      "points": [
+        [
+          0.1870117,
+          0.4128631
+        ],
+        [
+          0.1860352,
+          0.4142462
+        ],
+        [
+          0.1850586,
+          0.4156293
+        ],
+        [
+          0.184082,
+          0.4156293
+        ],
+        [
+          0.1831055,
+          0.4156293
+        ],
+        [
+          0.1821289,
+          0.4156293
+        ],
+        [
+          0.1811523,
+          0.4156293
+        ],
+        [
+          0.1801758,
+          0.4156293
+        ],
+        [
+          0.1791992,
+          0.4170124
+        ],
+        [
+          0.1782227,
+          0.4170124
+        ],
+        [
+          0.1772461,
+          0.4170124
+        ],
+        [
+          0.1762695,
+          0.4183956
+        ],
+        [
+          0.175293,
+          0.4183956
+        ],
+        [
+          0.1743164,
+          0.4197787
+        ],
+        [
+          0.1733398,
+          0.4211618
+        ],
+        [
+          0.1723633,
+          0.422545
+        ],
+        [
+          0.1713867,
+          0.4239281
+        ],
+        [
+          0.1704102,
+          0.4253112
+        ],
+        [
+          0.1694336,
+          0.4266943
+        ],
+        [
+          0.1694336,
+          0.4280775
+        ],
+        [
+          0.168457,
+          0.4294606
+        ],
+        [
+          0.1674805,
+          0.4308437
+        ],
+        [
+          0.1665039,
+          0.4322268
+        ],
+        [
+          0.1655273,
+          0.4322268
+        ],
+        [
+          0.1645508,
+          0.4322268
+        ],
+        [
+          0.1635742,
+          0.4308437
+        ],
+        [
+          0.1625977,
+          0.4308437
+        ]
+      ]
+    },
+    {
+      "id": "road-4",
+      "endpoints": [
+        "market_town-327-184",
+        "market_town-362-160"
+      ],
+      "length_mi": 7.075,
+      "points": [
+        [
+          0.3198242,
+          0.2551867
+        ],
+        [
+          0.3208008,
+          0.2551867
+        ],
+        [
+          0.3217773,
+          0.2551867
+        ],
+        [
+          0.3227539,
+          0.2538036
+        ],
+        [
+          0.3237305,
+          0.2538036
+        ],
+        [
+          0.324707,
+          0.2524205
+        ],
+        [
+          0.3256836,
+          0.2510373
+        ],
+        [
+          0.3266602,
+          0.2510373
+        ],
+        [
+          0.3276367,
+          0.2496542
+        ],
+        [
+          0.3286133,
+          0.2482711
+        ],
+        [
+          0.3295898,
+          0.246888
+        ],
+        [
+          0.3305664,
+          0.246888
+        ],
+        [
+          0.331543,
+          0.2455048
+        ],
+        [
+          0.3325195,
+          0.2441217
+        ],
+        [
+          0.3334961,
+          0.2441217
+        ],
+        [
+          0.3344727,
+          0.2427386
+        ],
+        [
+          0.3354492,
+          0.2427386
+        ],
+        [
+          0.3364258,
+          0.2413555
+        ],
+        [
+          0.3374023,
+          0.2399723
+        ],
+        [
+          0.3383789,
+          0.2385892
+        ],
+        [
+          0.3393555,
+          0.2372061
+        ],
+        [
+          0.340332,
+          0.235823
+        ],
+        [
+          0.3413086,
+          0.235823
+        ],
+        [
+          0.3422852,
+          0.2344398
+        ],
+        [
+          0.3432617,
+          0.2344398
+        ],
+        [
+          0.3442383,
+          0.2330567
+        ],
+        [
+          0.3442383,
+          0.2316736
+        ],
+        [
+          0.3442383,
+          0.2302905
+        ],
+        [
+          0.3442383,
+          0.2289073
+        ],
+        [
+          0.3452148,
+          0.2275242
+        ],
+        [
+          0.3461914,
+          0.2261411
+        ],
+        [
+          0.347168,
+          0.224758
+        ],
+        [
+          0.3481445,
+          0.2233748
+        ],
+        [
+          0.3491211,
+          0.2233748
+        ],
+        [
+          0.3500977,
+          0.2233748
+        ],
+        [
+          0.3510742,
+          0.2233748
+        ],
+        [
+          0.3520508,
+          0.2219917
+        ],
+        [
+          0.3530273,
+          0.2219917
+        ],
+        [
+          0.3540039,
+          0.2219917
+        ]
+      ]
+    }
+  ],
+  "terrain_features": []
+}

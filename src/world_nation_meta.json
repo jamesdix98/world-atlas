@@ -1,0 +1,27 @@
+{
+  "rows": 1446,
+  "cols": 2048,
+  "coordinate_space": "raster_uv",
+  "world_width_mi": 155.15,
+  "world_height_mi": 109.544384765625,
+  "unassigned_id": 255,
+  "ocean_id": 0,
+  "approximate_reference": true,
+  "land_area_mi2": {
+    "Salt Plains": 788.87,
+    "Watcher's Hallow": 0.56,
+    "Mpingo": 19.7,
+    "Padauk": 10.42,
+    "Amaranth": 103.28,
+    "Avodire": 132.68,
+    "Brythos Empire": 55.92,
+    "Khordall": 399.61,
+    "J'Harras": 58.25,
+    "Nori": 6.93,
+    "Tharras": 79.06,
+    "The Deadlands": 219.43,
+    "Saheer territory (unnamed)": 55.61,
+    "Terras Wasteland": 106.48,
+    "Unassigned": 0.25
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "pirate_northern_fraction": 0.3,
+  "pirate_western_fraction": 0.7,
+  "saheer_max_coast_mi": 0.45,
+  "saheer_max_elevation_ft": 450,
+  "tharras_exposure_limit": 0.46,
+  "tharras_wind_target_uv": [
+    0.635,
+    0.355
+  ],
+  "tharras_wind_halfwidth_mi": 5.0,
+  "canal_search_mi": 2.6,
+  "canal_max_length_mi": 4.0,
+  "canal_min_detour_ratio": 1.6,
+  "canal_min_saving_mi": 1.0,
+  "canal_max_axis_offset_mi": 0.5,
+  "canal_local_seed_radius_mi": 0.75,
+  "pirate_main_cluster_bbox_uv": [
+    0.278,
+    0.577,
+    0.36,
+    0.643
+  ],
+  "pirate_seat_target_uv": [
+    0.314,
+    0.596
+  ],
+  "pirate_min_island_area_mi2": 0.65,
+  "pirate_brythos_buffer_mi": 0.7,
+  "canal_smooth_tolerance_mi": 0.16,
+  "northern_smoke_scenarios": {
+    "prevailing": null,
+    "towards_tharras": [
+      0.635,
+      0.355
+    ],
+    "towards_saheer": [
+      0.696,
+      0.155
+    ],
+    "towards_terras": [
+      0.845,
+      0.266
+    ],
+    "split_north_east": [
+      [
+        0.696,
+        0.155
+      ],
+      [
+        0.845,
+        0.266
+      ]
+    ]
+  }
+}

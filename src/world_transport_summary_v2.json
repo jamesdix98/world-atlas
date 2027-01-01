@@ -1,0 +1,208 @@
+{
+  "settlements": 327,
+  "roads": 239,
+  "unique_road_segments": 252,
+  "gateways": 142,
+  "shipping_routes": 142,
+  "potential_river_crossings": 83,
+  "issue_count": 29,
+  "max_road_grade_pct": 13.243,
+  "smoke_centres": [
+    {
+      "name": "Smoke Circle 1",
+      "uv": [
+        0.268,
+        0.698284128007025
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 2",
+      "uv": [
+        0.125,
+        0.1487518677723407
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 12.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 3",
+      "uv": [
+        0.715,
+        0.2408126845642337
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 4",
+      "uv": [
+        0.755,
+        0.2861349328310117
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 5",
+      "uv": [
+        0.848,
+        0.7945939055739283
+      ],
+      "core_radius_mi": 2.5,
+      "plume_length_mi": 13.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Void Sea Circle",
+      "uv": [
+        0.5,
+        0.5963090694067742
+      ],
+      "core_radius_mi": 5.0,
+      "plume_length_mi": 18.0,
+      "extent_status": "provisional"
+    }
+  ],
+  "site_slope_comparison": {
+    "previous": {
+      "sampled": 449,
+      "median_peak_pct": 8.95,
+      "p90_peak_pct": 46.79
+    },
+    "new": {
+      "sampled": 323,
+      "median_peak_pct": 2.8,
+      "p90_peak_pct": 5.27
+    }
+  },
+  "issues": [
+    {
+      "site_id": "manual-canal_city-8-2",
+      "reason": "site_access_needs_local_survey",
+      "offset_mi": 0.14
+    },
+    {
+      "site_id": "manual-obsidian_mine-7-3",
+      "reason": "site_access_needs_local_survey",
+      "offset_mi": 0.116
+    },
+    {
+      "site_id": "manual-platform_city-7-1",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n7-workshop_settlement-992-813",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n7-fishing_village-1016-784",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-export_port-365-1266",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-export_port-407-1338",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-607-1045",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-459-1311",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-551-1088",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-481-1280",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-483-1066",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-394-1392",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-390-1009",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-379-1020",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-445-1164",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-474-1034",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-415-1241",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-259-1156",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-500-1352",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-482-1244",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-433-1184",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-517-1039",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-474-1139",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-1547-698",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n13-basalt_town-1787-241",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n13-volcanic_community-1907-271",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n12-foreign_port-1823-1212",
+      "reason": "offshore_or_restricted_approach_requires_survey"
+    },
+    {
+      "reason": "trade_connection_unresolved",
+      "nation_ids": [
+        11,
+        12
+      ],
+      "kind": "restricted"
+    }
+  ]
+}

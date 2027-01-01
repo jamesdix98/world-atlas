@@ -1,0 +1,23 @@
+{
+  "settlements": 458,
+  "roads": 469,
+  "unique_road_segments": 555,
+  "gateways": 105,
+  "shipping_routes": 105,
+  "potential_river_crossings": 101,
+  "issue_count": 3,
+  "issues": [
+    {
+      "site_id": "n7-fishing_village-636-498",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-898-352",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-904-418",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    }
+  ]
+}

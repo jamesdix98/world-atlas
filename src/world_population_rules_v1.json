@@ -1,0 +1,21 @@
+{
+  "seed": 88201,
+  "capital_infill_target_multiplier": 1.85,
+  "capital_infill_reach_ft": 155.0,
+  "capital_infill_max_grade_pct": 32.0,
+  "capital_infill_spacing_ft": 3.0,
+  "settlement_max_grade_pct": 22.0,
+  "settlement_road_grade_pct": 18.0,
+  "starter_buildings": {
+    "capital": 130,
+    "city": 100,
+    "town": 52,
+    "port": 36,
+    "village": 22,
+    "farmstead": 5,
+    "outpost": 8,
+    "industrial_landmark": 12,
+    "restricted_port": 16
+  },
+  "note": "Starter districts only outside the bespoke canal capital; population, interiors and districts remain expandable."
+}

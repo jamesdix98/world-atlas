@@ -1,0 +1,1343 @@
+{
+  "total_sites": 414,
+  "rules": [
+    {
+      "nation_id": 12,
+      "nation": "The Deadlands",
+      "kind": "hidden_capital",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 1,
+      "nation": "Salt Plains",
+      "kind": "salt_export_port",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 1,
+      "nation": "Salt Plains",
+      "kind": "salt_mine_camp",
+      "target": 11,
+      "placed": 11,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 2,
+      "nation": "Watcher's Hallow",
+      "kind": "pilgrimage_complex",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 3,
+      "nation": "Mpingo",
+      "kind": "tree_city",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 3,
+      "nation": "Mpingo",
+      "kind": "timber_harbour",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 3,
+      "nation": "Mpingo",
+      "kind": "tree_community",
+      "target": 5,
+      "placed": 5,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 4,
+      "nation": "Padauk",
+      "kind": "tree_city",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 4,
+      "nation": "Padauk",
+      "kind": "timber_harbour",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 4,
+      "nation": "Padauk",
+      "kind": "tree_community",
+      "target": 3,
+      "placed": 3,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 5,
+      "nation": "Amaranth",
+      "kind": "tree_city",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 5,
+      "nation": "Amaranth",
+      "kind": "timber_harbour",
+      "target": 4,
+      "placed": 4,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 5,
+      "nation": "Amaranth",
+      "kind": "tree_community",
+      "target": 23,
+      "placed": 23,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 6,
+      "nation": "Avodire",
+      "kind": "tree_city",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 6,
+      "nation": "Avodire",
+      "kind": "timber_harbour",
+      "target": 5,
+      "placed": 5,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 6,
+      "nation": "Avodire",
+      "kind": "tree_community",
+      "target": 29,
+      "placed": 29,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "naval_port",
+      "target": 3,
+      "placed": 0,
+      "shortfall": 3
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "industrial_town",
+      "target": 4,
+      "placed": 0,
+      "shortfall": 4
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "workshop_settlement",
+      "target": 7,
+      "placed": 7,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 7,
+      "nation": "Brythos Empire",
+      "kind": "fishing_village",
+      "target": 7,
+      "placed": 7,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "export_port",
+      "target": 7,
+      "placed": 7,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "market_town",
+      "target": 17,
+      "placed": 5,
+      "shortfall": 12
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "crofter_village",
+      "target": 80,
+      "placed": 26,
+      "shortfall": 54
+    },
+    {
+      "nation_id": 8,
+      "nation": "Khordall",
+      "kind": "farmstead",
+      "target": 144,
+      "placed": 129,
+      "shortfall": 15
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "pirate_seat",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "pirate_harbour",
+      "target": 6,
+      "placed": 6,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "crew_cove",
+      "target": 19,
+      "placed": 12,
+      "shortfall": 7
+    },
+    {
+      "nation_id": 9,
+      "nation": "J'Harras",
+      "kind": "hidden_anchorage",
+      "target": 9,
+      "placed": 9,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 10,
+      "nation": "Nori",
+      "kind": "platform_hub",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 10,
+      "nation": "Nori",
+      "kind": "platform_community",
+      "target": 5,
+      "placed": 0,
+      "shortfall": 5
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "wind_trade_port",
+      "target": 8,
+      "placed": 8,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "fishing_village",
+      "target": 27,
+      "placed": 35,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "terrace_hamlet",
+      "target": 22,
+      "placed": 29,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 11,
+      "nation": "Tharras",
+      "kind": "wind_workshop",
+      "target": 11,
+      "placed": 11,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 12,
+      "nation": "The Deadlands",
+      "kind": "foreign_port",
+      "target": 1,
+      "placed": 1,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 12,
+      "nation": "The Deadlands",
+      "kind": "undead_fortress",
+      "target": 3,
+      "placed": 3,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "saheer_port",
+      "target": 2,
+      "placed": 2,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "basalt_town",
+      "target": 3,
+      "placed": 3,
+      "shortfall": 0
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "volcanic_community",
+      "target": 8,
+      "placed": 2,
+      "shortfall": 6
+    },
+    {
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "ancestral_shore",
+      "target": 3,
+      "placed": 0,
+      "shortfall": 3
+    }
+  ],
+  "coastal_audit": {
+    "native_dem_checked": true,
+    "relocated_count": 44,
+    "withheld_count": 1,
+    "added_feeder_count": 31,
+    "relocated": [
+      {
+        "id": "n9-crew_cove-768-1359",
+        "name": "J'Harras — Crew Cove 01",
+        "nation_id": 9,
+        "old_uv": [
+          0.3001953,
+          0.7519358
+        ],
+        "new_uv": [
+          0.3025391,
+          0.746958
+        ],
+        "move_mi": 0.655
+      },
+      {
+        "id": "n9-crew_cove-937-1179",
+        "name": "J'Harras — Crew Cove 02",
+        "nation_id": 9,
+        "old_uv": [
+          0.3662109,
+          0.6523783
+        ],
+        "new_uv": [
+          0.3615234,
+          0.6424226
+        ],
+        "move_mi": 1.311
+      },
+      {
+        "id": "n9-hidden_anchorage-861-1135",
+        "name": "J'Harras — Hidden Anchorage 04",
+        "nation_id": 9,
+        "old_uv": [
+          0.3365234,
+          0.628042
+        ],
+        "new_uv": [
+          0.3337891,
+          0.6308075
+        ],
+        "move_mi": 0.521
+      },
+      {
+        "id": "n9-hidden_anchorage-872-1068",
+        "name": "J'Harras — Hidden Anchorage 02",
+        "nation_id": 9,
+        "old_uv": [
+          0.3408203,
+          0.5909845
+        ],
+        "new_uv": [
+          0.3369141,
+          0.5860066
+        ],
+        "move_mi": 0.815
+      },
+      {
+        "id": "n9-hidden_anchorage-916-1229",
+        "name": "J'Harras — Hidden Anchorage 05",
+        "nation_id": 9,
+        "old_uv": [
+          0.3580078,
+          0.6800332
+        ],
+        "new_uv": [
+          0.3552734,
+          0.678927
+        ],
+        "move_mi": 0.441
+      },
+      {
+        "id": "n9-hidden_anchorage-951-1180",
+        "name": "J'Harras — Hidden Anchorage 01",
+        "nation_id": 9,
+        "old_uv": [
+          0.3716797,
+          0.6529314
+        ],
+        "new_uv": [
+          0.3689453,
+          0.6368916
+        ],
+        "move_mi": 1.808
+      },
+      {
+        "id": "n11-wind_trade_port-1537-475",
+        "name": "Tharras — Wind Trade Port 04",
+        "nation_id": 11,
+        "old_uv": [
+          0.6005859,
+          0.2629978
+        ],
+        "new_uv": [
+          0.5955078,
+          0.2563606
+        ],
+        "move_mi": 1.072
+      },
+      {
+        "id": "n11-wind_trade_port-1589-610",
+        "name": "Tharras — Wind Trade Port 05",
+        "nation_id": 11,
+        "old_uv": [
+          0.6208984,
+          0.3376659
+        ],
+        "new_uv": [
+          0.6130859,
+          0.3443031
+        ],
+        "move_mi": 1.413
+      },
+      {
+        "id": "n11-wind_trade_port-1768-718",
+        "name": "Tharras — Wind Trade Port 07",
+        "nation_id": 11,
+        "old_uv": [
+          0.6908203,
+          0.3974004
+        ],
+        "new_uv": [
+          0.6904297,
+          0.3913164
+        ],
+        "move_mi": 0.669
+      },
+      {
+        "id": "n11-fishing_village-1467-650",
+        "name": "Tharras — Fishing Village 23",
+        "nation_id": 11,
+        "old_uv": [
+          0.5732422,
+          0.3597898
+        ],
+        "new_uv": [
+          0.5908203,
+          0.378042
+        ],
+        "move_mi": 3.382
+      },
+      {
+        "id": "n11-fishing_village-1504-734",
+        "name": "Tharras — Fishing Village 09",
+        "nation_id": 11,
+        "old_uv": [
+          0.5876953,
+          0.40625
+        ],
+        "new_uv": [
+          0.5876953,
+          0.3907633
+        ],
+        "move_mi": 1.696
+      },
+      {
+        "id": "n11-fishing_village-1551-710",
+        "name": "Tharras — Fishing Village 26",
+        "nation_id": 11,
+        "old_uv": [
+          0.6060547,
+          0.3929757
+        ],
+        "new_uv": [
+          0.6064453,
+          0.3902102
+        ],
+        "move_mi": 0.309
+      },
+      {
+        "id": "n11-fishing_village-1605-790",
+        "name": "Tharras — Fishing Village 15",
+        "nation_id": 11,
+        "old_uv": [
+          0.6271484,
+          0.4372235
+        ],
+        "new_uv": [
+          0.6224609,
+          0.4184181
+        ],
+        "move_mi": 2.185
+      },
+      {
+        "id": "n11-fishing_village-1645-671",
+        "name": "Tharras — Fishing Village 21",
+        "nation_id": 11,
+        "old_uv": [
+          0.6427734,
+          0.3714049
+        ],
+        "new_uv": [
+          0.6380859,
+          0.3691925
+        ],
+        "move_mi": 0.767
+      },
+      {
+        "id": "n11-fishing_village-1656-806",
+        "name": "Tharras — Fishing Village 02",
+        "nation_id": 11,
+        "old_uv": [
+          0.6470703,
+          0.446073
+        ],
+        "new_uv": [
+          0.6455078,
+          0.4283739
+        ],
+        "move_mi": 1.954
+      },
+      {
+        "id": "n11-fishing_village-1665-666",
+        "name": "Tharras — Fishing Village 17",
+        "nation_id": 11,
+        "old_uv": [
+          0.6505859,
+          0.3686394
+        ],
+        "new_uv": [
+          0.6486328,
+          0.3675332
+        ],
+        "move_mi": 0.326
+      },
+      {
+        "id": "n11-fishing_village-1674-815",
+        "name": "Tharras — Fishing Village 07",
+        "nation_id": 11,
+        "old_uv": [
+          0.6541016,
+          0.4510509
+        ],
+        "new_uv": [
+          0.6455078,
+          0.4272677
+        ],
+        "move_mi": 2.927
+      },
+      {
+        "id": "n11-fishing_village-1702-743",
+        "name": "Tharras — Fishing Village 18",
+        "nation_id": 11,
+        "old_uv": [
+          0.6650391,
+          0.4112279
+        ],
+        "new_uv": [
+          0.6638672,
+          0.394635
+        ],
+        "move_mi": 1.827
+      },
+      {
+        "id": "n11-fishing_village-1727-578",
+        "name": "Tharras — Fishing Village 11",
+        "nation_id": 11,
+        "old_uv": [
+          0.6748047,
+          0.3199668
+        ],
+        "new_uv": [
+          0.6728516,
+          0.3360066
+        ],
+        "move_mi": 1.783
+      },
+      {
+        "id": "n11-fishing_village-1731-734",
+        "name": "Tharras — Fishing Village 16",
+        "nation_id": 11,
+        "old_uv": [
+          0.6763672,
+          0.40625
+        ],
+        "new_uv": [
+          0.6744141,
+          0.3924226
+        ],
+        "move_mi": 1.545
+      },
+      {
+        "id": "n11-fishing_village-1738-759",
+        "name": "Tharras — Fishing Village 04",
+        "nation_id": 11,
+        "old_uv": [
+          0.6791016,
+          0.4200774
+        ],
+        "new_uv": [
+          0.6744141,
+          0.3907633
+        ],
+        "move_mi": 3.293
+      },
+      {
+        "id": "n11-fishing_village-1739-569",
+        "name": "Tharras — Fishing Village 22",
+        "nation_id": 11,
+        "old_uv": [
+          0.6794922,
+          0.3149889
+        ],
+        "new_uv": [
+          0.6720703,
+          0.3365597
+        ],
+        "move_mi": 2.629
+      },
+      {
+        "id": "n11-fishing_village-1742-602",
+        "name": "Tharras — Fishing Village 12",
+        "nation_id": 11,
+        "old_uv": [
+          0.6806641,
+          0.3332412
+        ],
+        "new_uv": [
+          0.6771484,
+          0.3415376
+        ],
+        "move_mi": 1.06
+      },
+      {
+        "id": "n11-fishing_village-1745-769",
+        "name": "Tharras — Fishing Village 24",
+        "nation_id": 11,
+        "old_uv": [
+          0.6818359,
+          0.4256084
+        ],
+        "new_uv": [
+          0.6857422,
+          0.3902102
+        ],
+        "move_mi": 3.925
+      },
+      {
+        "id": "n11-fishing_village-1761-642",
+        "name": "Tharras — Fishing Village 27",
+        "nation_id": 11,
+        "old_uv": [
+          0.6880859,
+          0.355365
+        ],
+        "new_uv": [
+          0.6900391,
+          0.3642146
+        ],
+        "move_mi": 1.016
+      },
+      {
+        "id": "n11-fishing_village-1786-686",
+        "name": "Tharras — Fishing Village 06",
+        "nation_id": 11,
+        "old_uv": [
+          0.6978516,
+          0.3797013
+        ],
+        "new_uv": [
+          0.6919922,
+          0.3758296
+        ],
+        "move_mi": 1.003
+      },
+      {
+        "id": "n11-fishing_village-1801-689",
+        "name": "Tharras — Fishing Village 10",
+        "nation_id": 11,
+        "old_uv": [
+          0.7037109,
+          0.3813606
+        ],
+        "new_uv": [
+          0.7017578,
+          0.3929757
+        ],
+        "move_mi": 1.308
+      },
+      {
+        "id": "n11-fishing_village-1816-769",
+        "name": "Tharras — Fishing Village 14",
+        "nation_id": 11,
+        "old_uv": [
+          0.7095703,
+          0.4256084
+        ],
+        "new_uv": [
+          0.7041016,
+          0.3985066
+        ],
+        "move_mi": 3.088
+      },
+      {
+        "id": "n11-terrace_hamlet-1513-684",
+        "name": "Tharras — Terrace Hamlet 04",
+        "nation_id": 11,
+        "old_uv": [
+          0.5912109,
+          0.3785951
+        ],
+        "new_uv": [
+          0.5912109,
+          0.3791482
+        ],
+        "move_mi": 0.061
+      },
+      {
+        "id": "n11-terrace_hamlet-1556-689",
+        "name": "Tharras — Terrace Hamlet 02",
+        "nation_id": 11,
+        "old_uv": [
+          0.6080078,
+          0.3813606
+        ],
+        "new_uv": [
+          0.6068359,
+          0.3863385
+        ],
+        "move_mi": 0.575
+      },
+      {
+        "id": "n11-terrace_hamlet-1647-728",
+        "name": "Tharras — Terrace Hamlet 12",
+        "nation_id": 11,
+        "old_uv": [
+          0.6435547,
+          0.4029314
+        ],
+        "new_uv": [
+          0.6416016,
+          0.4029314
+        ],
+        "move_mi": 0.303
+      },
+      {
+        "id": "n11-terrace_hamlet-1650-666",
+        "name": "Tharras — Terrace Hamlet 03",
+        "nation_id": 11,
+        "old_uv": [
+          0.6447266,
+          0.3686394
+        ],
+        "new_uv": [
+          0.6482422,
+          0.366427
+        ],
+        "move_mi": 0.597
+      },
+      {
+        "id": "n11-terrace_hamlet-1680-615",
+        "name": "Tharras — Terrace Hamlet 16",
+        "nation_id": 11,
+        "old_uv": [
+          0.6564453,
+          0.3404314
+        ],
+        "new_uv": [
+          0.6548828,
+          0.3398783
+        ],
+        "move_mi": 0.25
+      },
+      {
+        "id": "n11-terrace_hamlet-1685-571",
+        "name": "Tharras — Terrace Hamlet 17",
+        "nation_id": 11,
+        "old_uv": [
+          0.6583984,
+          0.3160951
+        ],
+        "new_uv": [
+          0.6552734,
+          0.3077987
+        ],
+        "move_mi": 1.03
+      },
+      {
+        "id": "n11-terrace_hamlet-1727-705",
+        "name": "Tharras — Terrace Hamlet 18",
+        "nation_id": 11,
+        "old_uv": [
+          0.6748047,
+          0.3902102
+        ],
+        "new_uv": [
+          0.6751953,
+          0.3902102
+        ],
+        "move_mi": 0.061
+      },
+      {
+        "id": "n11-terrace_hamlet-1750-684",
+        "name": "Tharras — Terrace Hamlet 20",
+        "nation_id": 11,
+        "old_uv": [
+          0.6837891,
+          0.3785951
+        ],
+        "new_uv": [
+          0.6845703,
+          0.3824668
+        ],
+        "move_mi": 0.441
+      },
+      {
+        "id": "n11-terrace_hamlet-1755-701",
+        "name": "Tharras — Terrace Hamlet 10",
+        "nation_id": 11,
+        "old_uv": [
+          0.6857422,
+          0.3879978
+        ],
+        "new_uv": [
+          0.6857422,
+          0.3868916
+        ],
+        "move_mi": 0.121
+      },
+      {
+        "id": "n11-terrace_hamlet-1771-679",
+        "name": "Tharras — Terrace Hamlet 08",
+        "nation_id": 11,
+        "old_uv": [
+          0.6919922,
+          0.3758296
+        ],
+        "new_uv": [
+          0.6919922,
+          0.3747235
+        ],
+        "move_mi": 0.121
+      },
+      {
+        "id": "n11-terrace_hamlet-1799-678",
+        "name": "Tharras — Terrace Hamlet 14",
+        "nation_id": 11,
+        "old_uv": [
+          0.7029297,
+          0.3752765
+        ],
+        "new_uv": [
+          0.7001953,
+          0.3691925
+        ],
+        "move_mi": 0.79
+      },
+      {
+        "id": "n11-wind_workshop-1537-615",
+        "name": "Tharras — Wind Workshop 05",
+        "nation_id": 11,
+        "old_uv": [
+          0.6005859,
+          0.3404314
+        ],
+        "new_uv": [
+          0.6130859,
+          0.3459624
+        ],
+        "move_mi": 2.032
+      },
+      {
+        "id": "n11-wind_workshop-1663-677",
+        "name": "Tharras — Wind Workshop 01",
+        "nation_id": 11,
+        "old_uv": [
+          0.6498047,
+          0.3747235
+        ],
+        "new_uv": [
+          0.6517578,
+          0.3769358
+        ],
+        "move_mi": 0.388
+      },
+      {
+        "id": "n11-wind_workshop-1720-609",
+        "name": "Tharras — Wind Workshop 09",
+        "nation_id": 11,
+        "old_uv": [
+          0.6720703,
+          0.3371128
+        ],
+        "new_uv": [
+          0.6716797,
+          0.3376659
+        ],
+        "move_mi": 0.086
+      },
+      {
+        "id": "n11-wind_workshop-1750-580",
+        "name": "Tharras — Wind Workshop 03",
+        "nation_id": 11,
+        "old_uv": [
+          0.6837891,
+          0.321073
+        ],
+        "new_uv": [
+          0.6759766,
+          0.3404314
+        ],
+        "move_mi": 2.443
+      },
+      {
+        "id": "n11-wind_workshop-1770-702",
+        "name": "Tharras — Wind Workshop 02",
+        "nation_id": 11,
+        "old_uv": [
+          0.6916016,
+          0.3885509
+        ],
+        "new_uv": [
+          0.6900391,
+          0.389104
+        ],
+        "move_mi": 0.25
+      }
+    ],
+    "withheld": [
+      {
+        "id": "n11-fishing_village-1827-798",
+        "name": "Tharras — Fishing Village 01",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "old_uv": [
+          0.7138672,
+          0.4416482
+        ],
+        "reason": "no_safe_connected_dry_site_within_search_radius"
+      }
+    ],
+    "added": [
+      {
+        "id": "coastal-feeder-9-1120-810",
+        "name": "J'Harras — Inland crew hamlet 01",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3166016,
+          0.6197456
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1276-851",
+        "name": "J'Harras — Inland crew hamlet 02",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3326172,
+          0.7060288
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1118-918",
+        "name": "J'Harras — Inland crew hamlet 03",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3587891,
+          0.6186394
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1168-869",
+        "name": "J'Harras — Inland crew hamlet 04",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3396484,
+          0.6462942
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1343-821",
+        "name": "J'Harras — Inland crew hamlet 05",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3208984,
+          0.7430863
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1221-900",
+        "name": "J'Harras — Inland crew hamlet 06",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3517578,
+          0.6756084
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1097-896",
+        "name": "J'Harras — Inland crew hamlet 07",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3501953,
+          0.6070243
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1110-743",
+        "name": "J'Harras — Inland crew hamlet 08",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.2904297,
+          0.6142146
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1067-846",
+        "name": "J'Harras — Inland crew hamlet 09",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3306641,
+          0.5904314
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1348-768",
+        "name": "J'Harras — Inland crew hamlet 10",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3001953,
+          0.7458518
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1311-877",
+        "name": "J'Harras — Inland crew hamlet 11",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3427734,
+          0.7253872
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1126-768",
+        "name": "J'Harras — Inland crew hamlet 12",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3001953,
+          0.6230642
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1256-817",
+        "name": "J'Harras — Inland crew hamlet 13",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3193359,
+          0.6949668
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1296-873",
+        "name": "J'Harras — Inland crew hamlet 14",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3412109,
+          0.7170907
+        ]
+      },
+      {
+        "id": "coastal-feeder-9-1368-864",
+        "name": "J'Harras — Inland crew hamlet 15",
+        "nation_id": 9,
+        "kind": "crew_hamlet",
+        "uv": [
+          0.3376953,
+          0.7569137
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-639-1727",
+        "name": "Tharras — Inland terrace hamlet 01",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.6748047,
+          0.3537058
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-741-1622",
+        "name": "Tharras — Feeder harbour 02",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6337891,
+          0.4101217
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-669-1537",
+        "name": "Tharras — Feeder harbour 03",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6005859,
+          0.3702987
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-701-1627",
+        "name": "Tharras — Feeder harbour 04",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6357422,
+          0.3879978
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-698-1503",
+        "name": "Tharras — Inland terrace hamlet 05",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.5873047,
+          0.3863385
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-711-1789",
+        "name": "Tharras — Inland terrace hamlet 06",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.6990234,
+          0.3935288
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-704-1696",
+        "name": "Tharras — Inland terrace hamlet 07",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.6626953,
+          0.3896571
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-679-1605",
+        "name": "Tharras — Feeder harbour 08",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6271484,
+          0.3758296
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-716-1590",
+        "name": "Tharras — Feeder harbour 09",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6212891,
+          0.3962942
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-737-1593",
+        "name": "Tharras — Inland terrace hamlet 10",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.6224609,
+          0.4079093
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-647-1651",
+        "name": "Tharras — Feeder harbour 11",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6451172,
+          0.3581305
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-729-1559",
+        "name": "Tharras — Inland terrace hamlet 12",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.6091797,
+          0.4034845
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-693-1672",
+        "name": "Tharras — Feeder harbour 13",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6533203,
+          0.383573
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-662-1792",
+        "name": "Tharras — Feeder harbour 14",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.7001953,
+          0.366427
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-745-1592",
+        "name": "Tharras — Inland terrace hamlet 15",
+        "nation_id": 11,
+        "kind": "terrace_hamlet",
+        "uv": [
+          0.6220703,
+          0.4123341
+        ]
+      },
+      {
+        "id": "coastal-feeder-11-727-1627",
+        "name": "Tharras — Feeder harbour 16",
+        "nation_id": 11,
+        "kind": "fishing_village",
+        "uv": [
+          0.6357422,
+          0.4023783
+        ]
+      }
+    ],
+    "coast_inland_paired_components": 43,
+    "components_missing_feeder": [
+      {
+        "nation_id": 11,
+        "road_component": 1650,
+        "site_ids": [
+          "n11-wind_trade_port-1518-461",
+          "n11-wind_trade_port-1537-475"
+        ],
+        "missing": "inland"
+      },
+      {
+        "nation_id": 11,
+        "road_component": 7582,
+        "site_ids": [
+          "n11-terrace_hamlet-1555-655"
+        ],
+        "missing": "coastal"
+      },
+      {
+        "nation_id": 11,
+        "road_component": 9391,
+        "site_ids": [
+          "n11-terrace_hamlet-1647-728"
+        ],
+        "missing": "coastal"
+      },
+      {
+        "nation_id": 11,
+        "road_component": 6259,
+        "site_ids": [
+          "n11-terrace_hamlet-1680-615"
+        ],
+        "missing": "coastal"
+      },
+      {
+        "nation_id": 11,
+        "road_component": 8083,
+        "site_ids": [
+          "n11-terrace_hamlet-1714-672"
+        ],
+        "missing": "coastal"
+      },
+      {
+        "nation_id": 11,
+        "road_component": 5009,
+        "site_ids": [
+          "n11-wind_workshop-1495-587"
+        ],
+        "missing": "coastal"
+      }
+    ],
+    "verified_sites_by_nation": {
+      "9": 43,
+      "11": 83
+    }
+  },
+  "shortfall": 109,
+  "slope_comparison": {
+    "previous": {
+      "sampled": 449,
+      "median_peak_pct": 8.95,
+      "p90_peak_pct": 46.79
+    },
+    "new": {
+      "sampled": 410,
+      "median_peak_pct": 3.13,
+      "p90_peak_pct": 8.22
+    }
+  }
+}

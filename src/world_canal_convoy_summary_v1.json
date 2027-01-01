@@ -1,0 +1,118 @@
+{
+  "required_services": [
+    "sea-capital-convoy-7",
+    "sea-capital-convoy-8"
+  ],
+  "replaced_direct_routes": [
+    "sea-133",
+    "sea-134"
+  ],
+  "ordered_stops": {
+    "western_port": "Khordall — Export Port 06",
+    "tharras_port": "Tharras — Wind Trade Port 03",
+    "pirate_seat": "J'Harras — Pirate Seat",
+    "tharras_gateway_id": "gateway-107",
+    "tharras_site_id": "n11-wind_trade_port-1794-712",
+    "tharras_port_upgrade_proposed": false,
+    "eastern_tharras_threshold_u": 0.676757775,
+    "deadlands_standoff_mi": 1.5
+  },
+  "policy": "Brythos calls at Pirate Seat, then canal; both services exit western Khordall via western map edge, re-enter from the east, skirt the eastern Deadlands and sail north to east Tharras; no Deadlands port call",
+  "northern_exclusion_audit": {
+    "rerouted_ids": [
+      "sea-045",
+      "sea-057",
+      "sea-136"
+    ],
+    "suspended_routes": [],
+    "active_intersections": 0
+  },
+  "outer_navigation_policy": {
+    "dividing_meridian_u": 0.5,
+    "seam_latitude_window_v": [
+      0.62067081604426,
+      0.7689073305670816
+    ],
+    "east_deadlands_gates": [
+      {
+        "v": 0.6051175656984785,
+        "u_range": [
+          0.8534180631646794,
+          0.8856449403802772
+        ]
+      },
+      {
+        "v": 0.5152143845089903,
+        "u_range": [
+          0.8016602506646794,
+          0.8338871278802772
+        ]
+      }
+    ],
+    "status": "routing_constraints_only_not_physical_exclusions"
+  },
+  "depth_model": "penalty from original bathymetry and coastal distance; mutual sea safety rules and northern hard exclusion",
+  "sailing_model": "wind polar, assisted headwind cap and weather holds; verified single wraparound crossing per outward and return trunk",
+  "route_metrics": [
+    {
+      "id": "sea-capital-convoy-7",
+      "nations": [
+        7,
+        11
+      ],
+      "length_mi": 130.124,
+      "return_length_mi": 158.351,
+      "planned_route_risk": {
+        "open_ocean_mi": 280.99,
+        "fictional_hazard_weighted_mi": 1129.37,
+        "mean_hazard_score": 4.019
+      },
+      "direct_non_canal_comparison": {
+        "open_ocean_mi": 191.46,
+        "fictional_hazard_weighted_mi": 758.44,
+        "mean_hazard_score": 3.961,
+        "round_trip_length_mi": 191.46,
+        "round_trip_weighted_mi": 1506.9,
+        "status": "comparison_only_not_scheduled"
+      },
+      "weather_hold_in": [],
+      "ordered_stop_names": [
+        "Upper Brythos",
+        "J'Harras — Pirate Seat",
+        "Khordall canal capital — East harbour",
+        "Khordall canal capital — West harbour",
+        "Khordall — Export Port 06",
+        "Tharras — Wind Trade Port 03"
+      ]
+    },
+    {
+      "id": "sea-capital-convoy-8",
+      "nations": [
+        8,
+        11
+      ],
+      "length_mi": 93.056,
+      "return_length_mi": 117.886,
+      "planned_route_risk": {
+        "open_ocean_mi": 203.45,
+        "fictional_hazard_weighted_mi": 844.74,
+        "mean_hazard_score": 4.152
+      },
+      "direct_non_canal_comparison": {
+        "open_ocean_mi": 259.75,
+        "fictional_hazard_weighted_mi": 1096.63,
+        "mean_hazard_score": 4.222,
+        "round_trip_length_mi": 259.75,
+        "round_trip_weighted_mi": 1911.28,
+        "status": "comparison_only_not_scheduled"
+      },
+      "weather_hold_in": [],
+      "ordered_stop_names": [
+        "Khordall canal capital — East harbour",
+        "Khordall canal capital — West harbour",
+        "Khordall — Export Port 06",
+        "Tharras — Wind Trade Port 03"
+      ]
+    }
+  ]
+}

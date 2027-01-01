@@ -1,0 +1,19 @@
+{
+  "status": "unresolved",
+  "reason": "no_verified_opposite_mouths_and_single_khordall_land_cut",
+  "authored_points": [
+    [
+      0.1803,
+      0.6582
+    ],
+    [
+      0.1845,
+      0.6552
+    ]
+  ],
+  "candidate_mouth_counts": [
+    0,
+    55
+  ],
+  "other_shipping_links_using_canal": 0
+}

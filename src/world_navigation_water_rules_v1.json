@@ -1,0 +1,23 @@
+{
+  "near_water_mi": 0.5,
+  "water_review_mi": 1.5,
+  "northern_reach_name": "Hollow Reach",
+  "northern_reach_u": [
+    0.43,
+    0.58
+  ],
+  "northern_reach_v": [
+    0.125,
+    0.325
+  ],
+  "northern_crossing_u": 0.5,
+  "southern_seam_v": [
+    0.64,
+    0.94
+  ],
+  "southern_camp_min_v": 0.8,
+  "salt_deadlands_clearance_mi": 1.5,
+  "hazard_lore": "Deep-water predators, unpredictable currents and intermittent smoke from the Void and northern circles; sparse refuges and no ordinary convoy guarantee.",
+  "hazard_service": "Rare survey, naval, emergency or specialist charter only; no scheduled freight or passenger service.",
+  "potable_water_note": "Rivers and lakes are mapped water, not guaranteed potable or perennial. Salt water is excluded. Wells, springs, cisterns and rain capture remain candidates, not verified sources."
+}

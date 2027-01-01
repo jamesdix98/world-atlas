@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "hazard_zone": {
+    "name": "Hollow Reach",
+    "bounds_uv": [
+      [
+        0.43,
+        0.58
+      ],
+      [
+        0.125,
+        0.325
+      ]
+    ],
+    "lore": "Deep-water predators, unpredictable currents and intermittent smoke from the Void and northern circles; sparse refuges and no ordinary convoy guarantee.",
+    "status": "proposed_campaign_lore_not_measured_monster_territory",
+    "service": "Rare survey, naval, emergency or specialist charter only; no scheduled freight or passenger service."
+  },
+  "hazardous_route_ids": [
+    "sea-136",
+    "sea-hollow-reach-01"
+  ],
+  "regular_brythos_tharras_route_ids": [
+    "sea-capital-convoy-7"
+  ],
+  "salt_return": {
+    "id": "sea-southern-salt-wrap-01",
+    "departure": "Salt Plains — Salt Mine Camp 10",
+    "arrival": "Khordall canal capital — East harbour",
+    "return_length_mi": 91.334,
+    "eastward_wrap_crossings": 1,
+    "via_canal": true
+  },
+  "settlement_geometry_preserved": true,
+  "canal_convoy_geometry_preserved": true,
+  "notes": [
+    "Rare passages are not ordinary freight links, even when their drawn geometry was retained.",
+    "Existing salt services and local ferries remain unless their route crosses the designated hazardous reach.",
+    "Hazard and ship service rules are proposals, not confirmed monster biology or shipping schedules."
+  ]
+}

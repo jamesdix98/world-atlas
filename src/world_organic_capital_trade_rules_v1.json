@@ -1,0 +1,18 @@
+{
+  "seed": 2841,
+  "capital_map_radius_factor": 2.18,
+  "city_coast_sprawl_factor": 1.95,
+  "inland_core_radius_factor": 1.13,
+  "coastal_growth_band_factor": 0.23,
+  "road_grid_step_ft": 14.0,
+  "building_grid_step_ft": 5.5,
+  "minor_street_width_ft": 12.0,
+  "main_street_width_ft": 23.0,
+  "capital_street_preferred_grade_pct": 8.0,
+  "capital_street_steep_penalty": 6.0,
+  "local_trade_links_per_major_port": 2,
+  "max_added_local_links": 42,
+  "max_added_international_links": 44,
+  "local_trade_max_mi": 12.0,
+  "interregional_deadlands_clearance_mi": 1.5
+}

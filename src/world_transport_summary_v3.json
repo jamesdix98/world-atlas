@@ -1,0 +1,526 @@
+{
+  "settlements": 384,
+  "roads": 239,
+  "unique_road_segments": 256,
+  "gateways": 195,
+  "shipping_routes": 195,
+  "potential_river_crossings": 83,
+  "issue_count": 36,
+  "max_road_grade_pct": 13.243,
+  "smoke_centres": [
+    {
+      "name": "Smoke Circle 1",
+      "uv": [
+        0.268,
+        0.698284128007025
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 2",
+      "uv": [
+        0.125,
+        0.1487518677723407
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 12.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 3",
+      "uv": [
+        0.715,
+        0.2408126845642337
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 20.6216428870638,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 4",
+      "uv": [
+        0.755,
+        0.2861349328310117
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 23.08826926430801,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Smoke Circle 5",
+      "uv": [
+        0.848,
+        0.7945939055739283
+      ],
+      "core_radius_mi": 2.5,
+      "plume_length_mi": 13.0,
+      "extent_status": "provisional"
+    },
+    {
+      "name": "Void Sea Circle",
+      "uv": [
+        0.5,
+        0.5963090694067742
+      ],
+      "core_radius_mi": 5.0,
+      "plume_length_mi": 18.0,
+      "extent_status": "provisional"
+    }
+  ],
+  "canal_survey": {
+    "status": "unresolved",
+    "reason": "no_verified_opposite_mouths_and_single_khordall_land_cut",
+    "authored_points": [
+      [
+        0.1803,
+        0.6582
+      ],
+      [
+        0.1845,
+        0.6552
+      ]
+    ],
+    "candidate_mouth_counts": [
+      0,
+      55
+    ],
+    "other_shipping_links_using_canal": 0
+  },
+  "site_slope_comparison": {
+    "previous": {
+      "sampled": 449,
+      "median_peak_pct": 8.95,
+      "p90_peak_pct": 46.79
+    },
+    "new": {
+      "sampled": 380,
+      "median_peak_pct": 2.8,
+      "p90_peak_pct": 6.25
+    }
+  },
+  "issues": [
+    {
+      "site_id": "manual-canal_city-8-2",
+      "reason": "site_access_needs_local_survey",
+      "offset_mi": 0.14
+    },
+    {
+      "site_id": "manual-obsidian_mine-7-3",
+      "reason": "site_access_needs_local_survey",
+      "offset_mi": 0.116
+    },
+    {
+      "reason": "canal_survey_unresolved",
+      "details": {
+        "status": "unresolved",
+        "reason": "no_verified_opposite_mouths_and_single_khordall_land_cut",
+        "authored_points": [
+          [
+            0.1803,
+            0.6582
+          ],
+          [
+            0.1845,
+            0.6552
+          ]
+        ],
+        "candidate_mouth_counts": [
+          0,
+          55
+        ],
+        "other_shipping_links_using_canal": 0
+      }
+    },
+    {
+      "site_id": "manual-platform_city-7-1",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n7-workshop_settlement-992-813",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n7-fishing_village-1016-784",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-export_port-365-1266",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-export_port-407-1338",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-607-1045",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-459-1311",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-551-1088",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-market_town-481-1280",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-483-1066",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-394-1392",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-390-1009",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-379-1020",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-445-1164",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-474-1034",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-415-1241",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-259-1156",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-500-1352",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-482-1244",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-433-1184",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-517-1039",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n8-crofter_village-474-1139",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-wind_trade_port-1545-698",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-1509-695",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-1504-734",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-1467-650",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-1558-723",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-fishing_village-1551-710",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-terrace_hamlet-1624-723",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-terrace_hamlet-1513-684",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n11-terrace_hamlet-1623-735",
+      "reason": "island_no_open_water_approach_at_planning_resolution"
+    },
+    {
+      "site_id": "n12-foreign_port-1823-1212",
+      "reason": "offshore_or_restricted_approach_requires_survey"
+    },
+    {
+      "reason": "trade_connection_unresolved",
+      "nation_ids": [
+        11,
+        12
+      ],
+      "kind": "restricted"
+    }
+  ],
+  "tharras": {
+    "target": 68,
+    "placed": 68
+  },
+  "pirate_seat": {
+    "id": "n9-pirate_seat-807-984",
+    "name": "J'Harras — Pirate Seat 01",
+    "nation_id": 9,
+    "nation": "J'Harras",
+    "kind": "pirate_seat",
+    "size_class": "town",
+    "manual": false,
+    "uv": [
+      0.3154297,
+      0.5445243
+    ],
+    "footprint_radius_mi": 0.12,
+    "elevation_ft": 98.1,
+    "grade_pct": 6.3,
+    "peak_subcell_grade_pct": 8.68,
+    "suitable_footprint_fraction": 0.96,
+    "max_site_grade_rule_pct": 20,
+    "smoke_exposure": 0.0,
+    "status": "terrain_screened_provisional",
+    "location_matches_planning_mask": true,
+    "needs_local_survey": true,
+    "restricted": false,
+    "offshore": false,
+    "coast_distance_mi": 0.182,
+    "northern_strait_required": true
+  },
+  "deadlands_capital": {
+    "id": "n12-hidden_capital-1837-1052",
+    "name": "Deadlands hidden capital",
+    "nation_id": 12,
+    "nation": "The Deadlands",
+    "kind": "hidden_capital",
+    "size_class": "capital",
+    "manual": false,
+    "uv": [
+      0.7177734,
+      0.582135
+    ],
+    "footprint_radius_mi": 0.28,
+    "elevation_ft": 1520.0,
+    "grade_pct": 2.68,
+    "peak_subcell_grade_pct": 3.64,
+    "suitable_footprint_fraction": null,
+    "max_site_grade_rule_pct": 20,
+    "smoke_exposure": 0.0,
+    "status": "terrain_screened_provisional",
+    "location_matches_planning_mask": true,
+    "needs_local_survey": true,
+    "restricted": true,
+    "offshore": false,
+    "coast_distance_mi": 2.664,
+    "sampled_coastal_bearings": 32,
+    "screened_bearings": 32,
+    "sampled_screened_fraction": 1.0,
+    "coastal_visibility_status": "all_sampled_bearings_screened",
+    "publicly_accessible": false
+  },
+  "saheer_sites": [
+    {
+      "id": "n13-saheer_port-1586-300",
+      "name": "Saheer territory (unnamed) — Saheer Port 01",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "saheer_port",
+      "size_class": "town",
+      "manual": false,
+      "uv": [
+        0.6197266,
+        0.1662058
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 49.4,
+      "grade_pct": 2.7,
+      "peak_subcell_grade_pct": 3.13,
+      "suitable_footprint_fraction": 0.96,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.192,
+      "coastal_settlement": true
+    },
+    {
+      "id": "n13-saheer_port-1610-384",
+      "name": "Saheer territory (unnamed) — Saheer Port 02",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "saheer_port",
+      "size_class": "town",
+      "manual": false,
+      "uv": [
+        0.6291016,
+        0.2126659
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 45.3,
+      "grade_pct": 3.21,
+      "peak_subcell_grade_pct": 3.54,
+      "suitable_footprint_fraction": 1.0,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.25,
+      "coastal_settlement": true
+    },
+    {
+      "id": "n13-basalt_town-1581-355",
+      "name": "Saheer territory (unnamed) — Basalt Town 01",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "basalt_town",
+      "size_class": "town",
+      "manual": false,
+      "uv": [
+        0.6177734,
+        0.1966261
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 74.8,
+      "grade_pct": 8.82,
+      "peak_subcell_grade_pct": 9.38,
+      "suitable_footprint_fraction": 0.68,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.136,
+      "coastal_settlement": true
+    },
+    {
+      "id": "n13-basalt_town-1618-338",
+      "name": "Saheer territory (unnamed) — Basalt Town 02",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "basalt_town",
+      "size_class": "town",
+      "manual": false,
+      "uv": [
+        0.6322266,
+        0.1872235
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 276.8,
+      "grade_pct": 8.33,
+      "peak_subcell_grade_pct": 9.1,
+      "suitable_footprint_fraction": 0.84,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.326,
+      "coastal_settlement": true
+    },
+    {
+      "id": "n13-basalt_town-1827-231",
+      "name": "Saheer territory (unnamed) — Basalt Town 03",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "basalt_town",
+      "size_class": "town",
+      "manual": false,
+      "uv": [
+        0.7138672,
+        0.128042
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 305.1,
+      "grade_pct": 4.27,
+      "peak_subcell_grade_pct": 6.28,
+      "suitable_footprint_fraction": 0.44,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.192,
+      "coastal_settlement": true
+    },
+    {
+      "id": "n13-volcanic_community-1596-330",
+      "name": "Saheer territory (unnamed) — Volcanic Community 01",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "volcanic_community",
+      "size_class": "village",
+      "manual": false,
+      "uv": [
+        0.6236328,
+        0.1827987
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 280.7,
+      "grade_pct": 8.44,
+      "peak_subcell_grade_pct": 9.46,
+      "suitable_footprint_fraction": 0.4,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.218,
+      "coastal_settlement": true
+    },
+    {
+      "id": "n13-volcanic_community-1610-357",
+      "name": "Saheer territory (unnamed) — Volcanic Community 02",
+      "nation_id": 13,
+      "nation": "Saheer territory (unnamed)",
+      "kind": "volcanic_community",
+      "size_class": "village",
+      "manual": false,
+      "uv": [
+        0.6291016,
+        0.1977323
+      ],
+      "footprint_radius_mi": 0.09,
+      "elevation_ft": 315.6,
+      "grade_pct": 3.47,
+      "peak_subcell_grade_pct": 3.95,
+      "suitable_footprint_fraction": 0.36,
+      "max_site_grade_rule_pct": 20,
+      "smoke_exposure": 0.0,
+      "status": "terrain_screened_provisional",
+      "location_matches_planning_mask": true,
+      "needs_local_survey": true,
+      "restricted": false,
+      "offshore": false,
+      "coast_distance_mi": 0.441,
+      "coastal_settlement": true
+    }
+  ]
+}

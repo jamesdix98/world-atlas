@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "smoke_coordinate_space": "scene_uv",
+  "smoke_centres_source": "World Atlas JS smokeVents; names and extents provisional",
+  "vents": [
+    {
+      "name": "Smoke Circle 1",
+      "uv": [
+        0.268,
+        0.64
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10
+    },
+    {
+      "name": "Smoke Circle 2",
+      "uv": [
+        0.125,
+        0.252
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 12
+    },
+    {
+      "name": "Smoke Circle 3",
+      "uv": [
+        0.715,
+        0.317
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10
+    },
+    {
+      "name": "Smoke Circle 4",
+      "uv": [
+        0.755,
+        0.349
+      ],
+      "core_radius_mi": 2.0,
+      "plume_length_mi": 10
+    },
+    {
+      "name": "Smoke Circle 5",
+      "uv": [
+        0.848,
+        0.708
+      ],
+      "core_radius_mi": 2.5,
+      "plume_length_mi": 13
+    },
+    {
+      "name": "Void Sea Circle",
+      "uv": [
+        0.5,
+        0.568
+      ],
+      "core_radius_mi": 5.0,
+      "plume_length_mi": 18
+    }
+  ],
+  "void_exclusion": {
+    "uv": [
+      0.5,
+      0.51
+    ],
+    "radius_uv": [
+      0.12,
+      0.3
+    ],
+    "status": "provisional_extent"
+  },
+  "wind_coordinate_space": "scene_uv",
+  "plume_block_threshold": 0.72,
+  "settlement_exposure_limit": 0.3,
+  "road_max_grade_pct": {
+    "default": 10,
+    "1": 9,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20,
+    "7": 10,
+    "8": 9,
+    "9": 16,
+    "11": 12,
+    "13": 15
+  },
+  "notes": "Wind vectors are relative animation units (not knots). Plumes are steady planning samples, not a weather forecast. Edit radii and lengths after review."
+}

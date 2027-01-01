@@ -1,0 +1,16 @@
+{
+  "pirate_northern_fraction": 0.3,
+  "pirate_western_fraction": 0.7,
+  "saheer_max_coast_mi": 0.45,
+  "saheer_max_elevation_ft": 450,
+  "tharras_exposure_limit": 0.46,
+  "tharras_wind_target_uv": [
+    0.635,
+    0.355
+  ],
+  "tharras_wind_halfwidth_mi": 5.0,
+  "canal_search_mi": 1.8,
+  "canal_max_length_mi": 3.0,
+  "canal_min_detour_ratio": 2.0,
+  "canal_min_saving_mi": 2.0
+}

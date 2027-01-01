@@ -1,0 +1,93 @@
+{
+  "pirate_northern_fraction": 0.3,
+  "pirate_western_fraction": 0.7,
+  "saheer_max_coast_mi": 0.45,
+  "saheer_max_elevation_ft": 450,
+  "tharras_exposure_limit": 0.46,
+  "tharras_wind_target_uv": [
+    0.635,
+    0.355
+  ],
+  "tharras_wind_halfwidth_mi": 5.0,
+  "canal_search_mi": 2.6,
+  "canal_max_length_mi": 4.0,
+  "canal_min_detour_ratio": 1.6,
+  "canal_min_saving_mi": 1.0,
+  "canal_max_axis_offset_mi": 0.5,
+  "canal_local_seed_radius_mi": 0.75,
+  "pirate_main_cluster_bbox_uv": [
+    0.275,
+    0.608,
+    0.298,
+    0.624
+  ],
+  "pirate_seat_target_uv": [
+    0.288,
+    0.616
+  ],
+  "pirate_min_island_area_mi2": 0.12,
+  "pirate_brythos_buffer_mi": 0.35,
+  "canal_west_bay_tip_uv": [
+    0.1768,
+    0.6622
+  ],
+  "canal_east_bay_tip_uv": [
+    0.1825,
+    0.6588
+  ],
+  "canal_bay_window_uv": [
+    0.155,
+    0.642,
+    0.205,
+    0.68
+  ],
+  "canal_bay_snap_mi": 0.85,
+  "canal_tip_search_mi": 1.35,
+  "road_secondary_links_per_site": 2,
+  "road_secondary_radius_mi": 6.0,
+  "road_secondary_max_detour": 5.0,
+  "road_secondary_min_new_fraction": 0.3,
+  "road_extra_track_grade_pct": 4.0,
+  "canal_smooth_tolerance_mi": 0.16,
+  "close_southern_strait": true,
+  "southern_strait_end_v": 0.84,
+  "customs_khordall_partner_nations": [
+    7,
+    9,
+    11,
+    13
+  ],
+  "coastal_min_setback_mi": 0.045,
+  "coastal_max_setback_mi": 0.5,
+  "coastal_min_road_area_mi2": 0.12,
+  "inland_min_setback_mi": 0.16,
+  "coastal_max_move_mi": 4.5,
+  "coastal_seat_max_move_mi": 0.65,
+  "coastal_max_feeder_sites_per_nation": 16,
+  "coastal_feeder_min_area_mi2": 0.12,
+  "northern_smoke_scenarios": {
+    "prevailing": null,
+    "towards_tharras": [
+      0.635,
+      0.355
+    ],
+    "towards_saheer": [
+      0.696,
+      0.155
+    ],
+    "towards_terras": [
+      0.845,
+      0.266
+    ],
+    "split_north_east": [
+      [
+        0.696,
+        0.155
+      ],
+      [
+        0.845,
+        0.266
+      ]
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "settlements": 414,
+  "building_footprints": 10951,
+  "site_status": {
+    "marker_only_special_site": 8,
+    "bespoke_capital": 1,
+    "no_screened_building_footprints": 1,
+    "starter_district": 404
+  },
+  "capital_infill": {
+    "previous_buildings": 2147,
+    "additional_buildings": 1825,
+    "target_additional": 1825,
+    "total_buildings": 3972,
+    "preserved_private_boatyards": 70,
+    "preserved_bridges": 3,
+    "preserved_streets": 292,
+    "note": "Infill only; target may not fit, no occupied plots or terrain overwritten. Storeys and shared access provisional."
+  }
+}

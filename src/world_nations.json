@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "nations": [
+    {
+      "id": 1,
+      "name": "Salt Plains",
+      "colour": "#c9cdcc",
+      "settlement_pattern": "mining_outposts",
+      "transport_pattern": "industrial_roads"
+    },
+    {
+      "id": 2,
+      "name": "Watcher's Hallow",
+      "colour": "#939678",
+      "settlement_pattern": "pilgrimage",
+      "transport_pattern": "bridges"
+    },
+    {
+      "id": 3,
+      "name": "Mpingo",
+      "colour": "#df75aa",
+      "settlement_pattern": "tree_settlements",
+      "transport_pattern": "walkways_ferries"
+    },
+    {
+      "id": 4,
+      "name": "Padauk",
+      "colour": "#f5adc3",
+      "settlement_pattern": "tree_settlements",
+      "transport_pattern": "walkways_ferries"
+    },
+    {
+      "id": 5,
+      "name": "Amaranth",
+      "colour": "#b45291",
+      "settlement_pattern": "tree_settlements",
+      "transport_pattern": "walkways_ferries"
+    },
+    {
+      "id": 6,
+      "name": "Avodire",
+      "colour": "#fad2e5",
+      "settlement_pattern": "tree_settlements",
+      "transport_pattern": "walkways_ferries"
+    },
+    {
+      "id": 7,
+      "name": "Brythos Empire",
+      "colour": "#fc6932",
+      "settlement_pattern": "industrial_urban",
+      "transport_pattern": "engineered_roads_ports"
+    },
+    {
+      "id": 8,
+      "name": "Khordall",
+      "colour": "#fac859",
+      "settlement_pattern": "dense_agricultural",
+      "transport_pattern": "rural_roads_canal"
+    },
+    {
+      "id": 9,
+      "name": "J'Harras",
+      "colour": "#9e827b",
+      "settlement_pattern": "pirate_coves",
+      "transport_pattern": "sea_lanes_paths"
+    },
+    {
+      "id": 10,
+      "name": "Nori",
+      "colour": "#058ff2",
+      "settlement_pattern": "offshore_platforms",
+      "transport_pattern": "boardwalks_ferries"
+    },
+    {
+      "id": 11,
+      "name": "Tharras",
+      "colour": "#47c677",
+      "settlement_pattern": "wind_powered_ports",
+      "transport_pattern": "sheltered_roads_shipping"
+    },
+    {
+      "id": 12,
+      "name": "The Deadlands",
+      "colour": "#ff5b52",
+      "settlement_pattern": "restricted_military",
+      "transport_pattern": "restricted"
+    },
+    {
+      "id": 13,
+      "name": "Saheer territory (unnamed)",
+      "colour": "#393733",
+      "settlement_pattern": "volcanic",
+      "transport_pattern": "roads_ceremonial_paths"
+    },
+    {
+      "id": 14,
+      "name": "Terras Wasteland",
+      "colour": "#a782b5",
+      "settlement_pattern": "none_known",
+      "transport_pattern": "none_known"
+    }
+  ]
+}

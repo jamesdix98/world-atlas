@@ -1,0 +1,1099 @@
+// World Atlas Builder — Foundry VTT v14
+
+const ID = "world-atlas";
+const TACTICAL_PX = 15;
+const MAX_CELLS = 64;
+
+const colours = {
+  wood: { floor: 0x98734c, joint: 0x59412f, wall: 0xb18a5e },
+  stone: { floor: 0x8f8979, joint: 0x575750, wall: 0xb9b4a0 }
+};
+
+const docs = (scene, type) =>
+  (type === "Wall" ? scene.walls : scene.drawings)?.contents ?? [];
+
+const flag = doc => doc.getFlag(ID, "builder");
+
+const same = (a, b) => a.x === b.x && a.y === b.y;
+
+const rect = (a, b) => ({
+  x: Math.min(a.x, b.x),
+  y: Math.min(a.y, b.y),
+  w: Math.abs(a.x - b.x),
+  h: Math.abs(a.y - b.y)
+});
+
+function wallData(a, b, kind, material, group) {
+  const window = kind === "window";
+
+  return {
+    c: [a.x, a.y, b.x, b.y],
+    move: CONST.WALL_MOVEMENT_TYPES.NORMAL,
+    sight: window
+      ? CONST.WALL_SENSE_TYPES.NONE
+      : CONST.WALL_SENSE_TYPES.NORMAL,
+    light: window
+      ? CONST.WALL_SENSE_TYPES.NONE
+      : CONST.WALL_SENSE_TYPES.NORMAL,
+    sound: CONST.WALL_SENSE_TYPES.NORMAL,
+    door: kind === "door"
+      ? CONST.WALL_DOOR_TYPES.DOOR
+      : CONST.WALL_DOOR_TYPES.NONE,
+    ds: CONST.WALL_DOOR_STATES.CLOSED,
+    dir: CONST.WALL_DIRECTIONS.BOTH,
+    flags: {
+      [ID]: {
+        builder: { kind, material, group }
+      }
+    }
+  };
+}
+
+function overlaps(a, b) {
+  const [x, y, x2, y2] = a;
+  const dx = x2 - x;
+  const dy = y2 - y;
+  const length = Math.hypot(dx, dy);
+
+  if (!length) return false;
+
+  const project = (px, py) =>
+    ((px - x) * dx + (py - y) * dy) / length;
+
+  const distance = (px, py) =>
+    Math.abs((px - x) * dy - (py - y) * dx) / length;
+
+  if (
+    distance(b[0], b[1]) > 0.1 ||
+    distance(b[2], b[3]) > 0.1
+  ) return false;
+
+  const p = project(b[0], b[1]);
+  const q = project(b[2], b[3]);
+
+  return Math.min(length, Math.max(p, q))
+    - Math.max(0, Math.min(p, q)) > 0.1;
+}
+
+function roomWalls(r, s, material, group) {
+  const { x, y, w, h } = r;
+
+  const tl = { x, y };
+  const tr = { x: x + w, y };
+  const bl = { x, y: y + h };
+  const br = { x: x + w, y: y + h };
+
+  const doorX = x + Math.floor((w - s) / (2 * s)) * s;
+
+  const d1 = { x: doorX, y: y + h };
+  const d2 = { x: doorX + s, y: y + h };
+
+  return [
+    [tl, tr, "wall"],
+    [tr, br, "wall"],
+    [tl, bl, "wall"],
+    [bl, d1, "wall"],
+    [d1, d2, "door"],
+    [d2, br, "wall"]
+  ]
+    .filter(([a, b]) => !same(a, b))
+    .map(([a, b, k]) =>
+      wallData(a, b, k, material, group)
+    );
+}
+
+class Builder {
+  constructor() {
+    this.mode = "room";
+    this.material = "wood";
+    this.history = [];
+    this.busy = false;
+    this.frame = null;
+    this.anchor = null;
+    this.press = null;
+    this.end = null;
+  }
+
+  mount(atlas) {
+    this.atlas = atlas;
+
+    this.layer = new PIXI.Container();
+    this.layer.name = "WorldAtlasConstruction";
+    this.layer.eventMode = "none";
+    this.layer.interactiveChildren = false;
+
+    this.art = new PIXI.Graphics();
+    this.preview = new PIXI.Graphics();
+
+    this.layer.addChild(this.art, this.preview);
+
+    // Above terrain, below planetary shadows and lighting.
+    const root = atlas.rootContainer;
+
+    root.addChildAt(
+      this.layer,
+      root.getChildIndex(atlas.shadowContainer)
+    );
+
+    this.schedule();
+  }
+
+  context() {
+    if (
+      !canvas.ready ||
+      canvas.scene?.name !== "World" ||
+      !this.layer ||
+      this.layer.destroyed ||
+      !this.atlas?.rootContainer?.parent
+    ) return null;
+
+    const b = this.atlas.getExactScreenBounds();
+    const d = canvas.scene.dimensions;
+    const m = this.atlas.elevMeta;
+    const s = canvas.grid.size;
+
+    if (
+      !(s > 0) ||
+      !Number.isFinite(b.scale) ||
+      b.scale <= 0
+    ) return null;
+
+    const map = {
+      l: (m?.x_off ?? 0) * d.width,
+      t: (m?.y_off ?? 0) * d.height,
+      r: ((m?.x_off ?? 0) + (m?.norm_w ?? 1)) * d.width,
+      b: ((m?.y_off ?? 0) + (m?.norm_h ?? 1)) * d.height
+    };
+
+    const tactical = s * b.scale >= TACTICAL_PX;
+
+    const seam =
+      b.left < map.l - 0.01 ||
+      b.right > map.r + 0.01;
+
+    return {
+      b,
+      s,
+      map,
+      tactical,
+      seam,
+      scene: canvas.scene,
+      ox: Math.floor(b.left / s) * s,
+      oy: Math.floor(b.top / s) * s
+    };
+  }
+
+  schedule() {
+    if (this.frame !== null) return;
+
+    this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      this.draw();
+    });
+  }
+
+  draw() {
+    const c = this.context();
+
+    if (!this.layer || this.layer.destroyed) return;
+
+    this.layer.visible = !!c && c.tactical && !c.seam;
+
+    if (!this.layer.visible) {
+      this.art.clear();
+      this.preview.clear();
+
+      if (this.anchor || this.press) this.cancel();
+
+      this.message();
+      return;
+    }
+
+    this.layer.position.set(c.ox, c.oy);
+    this.art.clear();
+
+    const { b, s, ox, oy } = c;
+
+    const inView = (l, t, r, bot) =>
+      r >= b.left - 2 * s &&
+      l <= b.right + 2 * s &&
+      bot >= b.top - 2 * s &&
+      t <= b.bottom + 2 * s;
+
+    // Draw visible floors.
+
+    for (const doc of docs(c.scene, "Drawing")) {
+      const f = flag(doc);
+
+      if (f?.kind !== "floor" || doc.hidden) continue;
+
+      const w = doc.shape.width;
+      const h = doc.shape.height;
+
+      if (!(w > 0 && h > 0)) continue;
+
+      const radius = Math.hypot(w, h) / 2;
+      const x = doc.x + w / 2;
+      const y = doc.y + h / 2;
+
+      if (!inView(
+        x - radius,
+        y - radius,
+        x + radius,
+        y + radius
+      )) continue;
+
+      const pal = colours[f.material] ?? colours.wood;
+
+      const ang = (doc.rotation || 0) * Math.PI / 180;
+      const cs = Math.cos(ang);
+      const sn = Math.sin(ang);
+
+      const pt = (u, v) => [
+        x - ox + (u - w / 2) * cs - (v - h / 2) * sn,
+        y - oy + (u - w / 2) * sn + (v - h / 2) * cs
+      ];
+
+      const line = (a, z) =>
+        this.art.moveTo(...a).lineTo(...z);
+
+      this.art.lineStyle(0).beginFill(pal.floor);
+
+      this.art.drawPolygon([
+        pt(0, 0),
+        pt(w, 0),
+        pt(w, h),
+        pt(0, h)
+      ].flat()).endFill();
+
+      this.art.lineStyle(
+        s * 0.018,
+        pal.joint,
+        0.6
+      );
+
+      const step = Math.max(
+        s * (f.material === "stone" ? 0.5 : 0.23),
+        h / 180
+      );
+
+      for (let yy = step; yy < h; yy += step) {
+        line(pt(0, yy), pt(w, yy));
+      }
+
+      const jointStep = Math.max(
+        s * (f.material === "stone" ? 0.75 : 2),
+        w / 48
+      );
+
+      for (
+        let row = 0;
+        row < Math.ceil(h / step);
+        row++
+      ) {
+        for (
+          let xx = jointStep * (row % 2 ? 0.5 : 1);
+          xx < w;
+          xx += jointStep
+        ) {
+          line(
+            pt(xx, row * step),
+            pt(xx, Math.min(h, (row + 1) * step))
+          );
+        }
+      }
+    }
+
+    // Draw visible walls, doors and windows.
+
+    for (const doc of docs(c.scene, "Wall")) {
+      const f = flag(doc);
+
+      if (!f || !Array.isArray(doc.c)) continue;
+
+      const [x, y, xx, yy] = doc.c;
+
+      if (!inView(
+        Math.min(x, xx),
+        Math.min(y, yy),
+        Math.max(x, xx),
+        Math.max(y, yy)
+      )) continue;
+
+      const pal = colours[f.material] ?? colours.wood;
+
+      const door =
+        doc.door !== CONST.WALL_DOOR_TYPES.NONE;
+
+      const window = !door && f.kind === "window";
+
+      const open =
+        door && doc.ds === CONST.WALL_DOOR_STATES.OPEN;
+
+      const endX = open ? x - (yy - y) : xx;
+      const endY = open ? y + (xx - x) : yy;
+
+      const thickness =
+        s * (door ? 0.09 : window ? 0.07 : 0.16);
+
+      const stroke = (width, color) =>
+        this.art
+          .lineStyle(width, color, 1)
+          .moveTo(x - ox, y - oy)
+          .lineTo(endX - ox, endY - oy);
+
+      stroke(thickness * 1.5, 0x3a3028);
+
+      stroke(
+        thickness,
+        door ? 0xc39758 :
+        window ? 0x91b6bc :
+        pal.wall
+      );
+    }
+
+    this.drawPreview(c);
+    this.message();
+  }
+
+  drawPreview(c = this.context()) {
+    if (!this.preview || this.preview.destroyed) return;
+
+    this.preview.clear();
+
+    if (
+      !c ||
+      !this.layer.visible ||
+      !this.anchor ||
+      !this.end
+    ) return;
+
+    const { ox, oy, s } = c;
+    const a = this.anchor;
+    const b = this.end;
+    const g = this.preview;
+
+    g.lineStyle(s * 0.045, 0xf8d68d, 1);
+
+    if (["room", "floor"].includes(this.mode)) {
+      const r = rect(a, b);
+
+      g.beginFill(0xf8d68d, 0.18)
+        .drawRect(r.x - ox, r.y - oy, r.w, r.h)
+        .endFill();
+    } else {
+      g.moveTo(a.x - ox, a.y - oy)
+        .lineTo(b.x - ox, b.y - oy);
+    }
+
+    g.beginFill(0xf8d68d)
+      .drawCircle(a.x - ox, a.y - oy, s * 0.07)
+      .endFill();
+  }
+
+  point(e, c) {
+    const r = this.view.getBoundingClientRect();
+    const v = canvas.app.renderer.screen;
+
+    if (r.width <= 0 || r.height <= 0) return null;
+
+    const p = this.atlas.rootContainer.toLocal(
+      new PIXI.Point(
+        v.x + (e.clientX - r.left) * v.width / r.width,
+        v.y + (e.clientY - r.top) * v.height / r.height
+      )
+    );
+
+    const q = canvas.grid.getSnappedPoint(p, {
+      mode: CONST.GRID_SNAPPING_MODES.VERTEX
+    });
+
+    if (
+      !q ||
+      !Number.isFinite(q.x) ||
+      !Number.isFinite(q.y)
+    ) return null;
+
+    const xy = {
+      x: Math.round(q.x),
+      y: Math.round(q.y)
+    };
+
+    if (
+      xy.x < c.map.l ||
+      xy.x > c.map.r ||
+      xy.y < c.map.t ||
+      xy.y > c.map.b
+    ) return null;
+
+    return xy;
+  }
+
+  message(text) {
+    if (!this.status) return;
+
+    const c = this.context();
+
+    this.status.textContent = text ?? (
+      this.busy
+        ? "Saving construction..."
+        : this.mode === "navigate"
+          ? "Navigate normally. Choose a tool to build."
+          : !c?.tactical
+            ? "Zoom in until the tactical grid appears."
+            : c.seam
+              ? "Pan away from the wrap boundary to build."
+              : this.anchor
+                ? "Tap the end point, or drag to finish."
+                : "Drag between grid corners, or tap start and end."
+    );
+  }
+
+  cancel() {
+    this.anchor = this.end = this.press = null;
+
+    if (this.preview && !this.preview.destroyed) {
+      this.preview.clear();
+    }
+
+    this.message();
+  }
+
+  setMode(mode) {
+    this.cancel();
+    this.mode = mode;
+
+    if (this.view) {
+      this.view.style.touchAction =
+        mode === "navigate" ? this.oldTouch : "none";
+    }
+
+    for (const button of
+      this.panel?.querySelectorAll("[data-mode]") ?? []
+    ) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.mode === mode)
+      );
+
+      button.style.background =
+        button.dataset.mode === mode
+          ? "#806039"
+          : "#302c26";
+    }
+
+    this.message();
+  }
+
+  enable() {
+    if (
+      this.panel ||
+      !game.user.isGM ||
+      canvas.scene?.name !== "World"
+    ) return;
+
+    if (canvas.scene.grid.type !== CONST.GRID_TYPES.SQUARE) {
+      ui.notifications.warn(
+        "Atlas Builder requires a square grid."
+      );
+      return;
+    }
+
+    this.view =
+      canvas.app.view ?? canvas.app.renderer.view;
+
+    if (!this.view?.addEventListener) return;
+
+    this.oldTouch = this.view.style.touchAction;
+    this.events = new AbortController();
+
+    const listen = (target, type, fn) =>
+      target.addEventListener(type, fn, {
+        capture: true,
+        passive: false,
+        signal: this.events.signal
+      });
+
+    const stop = e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    };
+
+    const active = () => this.mode !== "navigate";
+
+    listen(this.view, "pointerdown", e => {
+      if (!active() || e.button !== 0) return;
+
+      stop(e);
+
+      if (!e.isPrimary || this.busy) {
+        this.cancel();
+        return;
+      }
+
+      const c = this.context();
+
+      if (!c?.tactical || c.seam) {
+        this.message();
+        return;
+      }
+
+      const p = this.point(e, c);
+
+      if (!p) return;
+
+      this.press = {
+        id: e.pointerId,
+        existed: !!this.anchor
+      };
+
+      this.anchor ??= p;
+      this.end = p;
+
+      try {
+        this.view.setPointerCapture(e.pointerId);
+      } catch {}
+
+      this.drawPreview(c);
+    });
+
+    listen(this.view, "pointermove", e => {
+      if (!active()) return;
+
+      stop(e);
+
+      if (!this.anchor || !e.isPrimary) return;
+
+      const c = this.context();
+
+      if (!c?.tactical || c.seam) {
+        this.cancel();
+        return;
+      }
+
+      const p = this.point(e, c);
+
+      if (p) {
+        this.end = p;
+        this.drawPreview(c);
+      }
+    });
+
+    listen(this.view, "pointerup", e => {
+      if (!active() || e.button !== 0) return;
+
+      stop(e);
+
+      if (
+        !this.press ||
+        this.press.id !== e.pointerId
+      ) return;
+
+      const press = this.press;
+      this.press = null;
+
+      const c = this.context();
+
+      const b = c?.tactical && !c.seam
+        ? this.point(e, c)
+        : null;
+
+      if (!b || !this.anchor) {
+        this.cancel();
+        return;
+      }
+
+      if (!same(this.anchor, b)) {
+        const a = this.anchor;
+
+        this.cancel();
+        void this.commit(a, b, c);
+
+      } else if (press.existed) {
+
+        this.cancel();
+
+      } else {
+
+        this.end = b;
+        this.drawPreview(c);
+        this.message();
+      }
+    });
+
+    listen(this.view, "pointercancel", () =>
+      this.cancel()
+    );
+
+    listen(window, "keydown", e => {
+      if (e.key !== "Escape" || !this.anchor) return;
+
+      if (
+        e.target?.isContentEditable ||
+        /^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName)
+      ) return;
+
+      stop(e);
+      this.cancel();
+    });
+
+    // Touch-friendly construction toolbar.
+
+    this.panel = document.createElement("div");
+
+    Object.assign(this.panel.style, {
+      position: "fixed",
+      top: "80px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      zIndex: "1001",
+      width: "min(600px, calc(100vw - 145px))",
+      padding: "9px",
+      color: "#eddbb9",
+      background: "#201d20f5",
+      border: "1px solid #927447",
+      borderRadius: "8px",
+      boxShadow: "0 3px 15px #0008",
+      fontSize: "13px"
+    });
+
+    this.panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong>Atlas Builder</strong>
+
+        <label>
+          Material
+
+          <select data-material
+            style="width:auto;color:inherit"
+          >
+            <option value="wood">Timber</option>
+            <option value="stone">Stone</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin:7px 0">
+        <button type="button" data-mode="room">Room</button>
+        <button type="button" data-mode="wall">Wall</button>
+        <button type="button" data-mode="door">Door</button>
+        <button type="button" data-mode="window">Window</button>
+        <button type="button" data-mode="floor">Floor</button>
+        <button type="button" data-mode="navigate">Navigate</button>
+        <button type="button" data-action="cancel">Cancel</button>
+        <button type="button" data-action="undo">Undo</button>
+        <button type="button" data-action="done">Done</button>
+      </div>
+
+      <div data-status role="status"></div>
+    `;
+
+    document.body.appendChild(this.panel);
+
+    this.status =
+      this.panel.querySelector("[data-status]");
+
+    for (const b of this.panel.querySelectorAll("button")) {
+      Object.assign(b.style, {
+        width: "auto",
+        minHeight: "44px",
+        flex: "1 0 auto",
+        color: "inherit"
+      });
+
+      if (b.dataset.mode) {
+        b.addEventListener("click", () =>
+          this.setMode(b.dataset.mode)
+        );
+      }
+
+      if (b.dataset.action === "cancel") {
+        b.addEventListener("click", () =>
+          this.cancel()
+        );
+      }
+
+      if (b.dataset.action === "undo") {
+        b.addEventListener("click", () =>
+          void this.undo()
+        );
+      }
+
+      if (b.dataset.action === "done") {
+        b.addEventListener("click", () => {
+          this.disable();
+
+          void ui.controls.activate({
+            control: "tokens",
+            tool: "select"
+          });
+        });
+      }
+    }
+
+    const material =
+      this.panel.querySelector("[data-material]");
+
+    material.value = this.material;
+
+    material.addEventListener("change", () => {
+      this.material = material.value;
+    });
+
+    this.setMode("room");
+  }
+
+  disable() {
+    if (this.press && this.view) {
+      try {
+        this.view.releasePointerCapture(this.press.id);
+      } catch {}
+    }
+
+    this.events?.abort();
+
+    if (this.view) {
+      this.view.style.touchAction = this.oldTouch ?? "";
+    }
+
+    this.panel?.remove();
+
+    this.panel = this.status = this.view = this.events = null;
+
+    this.cancel();
+  }
+
+  async deleteGroup(scene, group) {
+    // Delete only documents belonging to this specific
+    // construction operation.
+
+    for (const type of ["Wall", "Drawing"]) {
+      const ids = docs(scene, type)
+        .filter(d => flag(d)?.group === group)
+        .map(d => d.id);
+
+      if (ids.length) {
+        await scene.deleteEmbeddedDocuments(type, ids);
+      }
+    }
+  }
+
+  async commit(a, b, c) {
+    if (
+      this.busy ||
+      !game.user.isGM ||
+      canvas.scene !== c.scene
+    ) return;
+
+    const s = c.s;
+    const r = rect(a, b);
+    const mode = this.mode;
+    const material = this.material;
+
+    if (same(a, b)) return;
+
+    if (r.w > MAX_CELLS * s || r.h > MAX_CELLS * s) {
+      ui.notifications.warn(
+        "Build in sections of at most 64 grid squares."
+      );
+      return;
+    }
+
+    if (mode === "navigate") return;
+
+    if (
+      ["door", "window"].includes(mode) &&
+      Math.hypot(r.w, r.h) > 4 * s
+    ) {
+      ui.notifications.warn(
+        "Doors and windows may be at most 4 grid squares long."
+      );
+      return;
+    }
+
+    const floor = mode === "room" || mode === "floor";
+
+    if (
+      floor &&
+      (
+        r.w < s ||
+        r.h < s ||
+        (mode === "room" && r.w < 3 * s)
+      )
+    ) {
+      ui.notifications.warn(
+        "A room needs at least 3 x 1 squares; a floor needs 1 x 1."
+      );
+      return;
+    }
+
+    const group = foundry.utils.randomID();
+    const scene = c.scene;
+
+    const walls = mode === "room"
+      ? roomWalls(r, s, material, group)
+      : floor
+        ? []
+        : [wallData(a, b, mode, material, group)];
+
+    if (
+      walls.some(w =>
+        docs(scene, "Wall").some(old =>
+          overlaps(w.c, old.c)
+        )
+      )
+    ) {
+      ui.notifications.warn(
+        "A wall already overlaps this line. Leave gaps for doors and windows."
+      );
+      return;
+    }
+
+    this.busy = true;
+    this.message();
+
+    try {
+      if (walls.length) {
+        const created =
+          await scene.createEmbeddedDocuments(
+            "Wall",
+            walls
+          );
+
+        if (created.length !== walls.length) {
+          throw new Error("Not all walls were created");
+        }
+      }
+
+      if (floor) {
+        const created =
+          await scene.createEmbeddedDocuments(
+            "Drawing",
+            [{
+              author: game.user.id,
+              name: "Atlas floor",
+              x: r.x,
+              y: r.y,
+              elevation: 0,
+              rotation: 0,
+
+              shape: {
+                type: "r",
+                width: r.w,
+                height: r.h
+              },
+
+              fillType: 0,
+              fillAlpha: 0,
+              strokeAlpha: 0,
+              strokeWidth: 1,
+              hidden: false,
+
+              flags: {
+                [ID]: {
+                  builder: {
+                    kind: "floor",
+                    material,
+                    group
+                  }
+                }
+              }
+            }]
+          );
+
+        if (created.length !== 1) {
+          throw new Error("Floor was not created");
+        }
+      }
+
+      this.history.push({
+        sceneId: scene.id,
+        group
+      });
+
+      ui.notifications.info(
+        mode === "room"
+          ? "Room created with a working door."
+          : "Construction saved."
+      );
+
+    } catch (err) {
+
+      console.error("World Atlas Builder", err);
+
+      try {
+        await this.deleteGroup(scene, group);
+      } catch (rollback) {
+
+        console.error(
+          "World Atlas Builder rollback",
+          rollback
+        );
+
+        this.history.push({
+          sceneId: scene.id,
+          group
+        });
+
+        ui.notifications.error(
+          "Partial construction remains. Use Undo to retry cleanup."
+        );
+      }
+
+      ui.notifications.error(
+        "Construction failed. Check the document settings before retrying."
+      );
+
+    } finally {
+
+      this.busy = false;
+      this.schedule();
+      this.message();
+    }
+  }
+
+  async undo() {
+    if (
+      this.busy ||
+      !game.user.isGM ||
+      canvas.scene?.name !== "World"
+    ) return;
+
+    const scene = canvas.scene;
+
+    const index = this.history.findLastIndex(
+      h => h.sceneId === scene.id
+    );
+
+    if (index === -1) {
+      ui.notifications.info(
+        "No construction to undo this session."
+      );
+      return;
+    }
+
+    this.cancel();
+    this.busy = true;
+    this.message();
+
+    try {
+      await this.deleteGroup(
+        scene,
+        this.history[index].group
+      );
+
+      this.history.splice(index, 1);
+
+      ui.notifications.info(
+        "Last construction undone."
+      );
+
+    } catch (err) {
+
+      console.error("World Atlas Builder undo", err);
+
+      ui.notifications.error(
+        "Undo failed. You can retry."
+      );
+
+    } finally {
+
+      this.busy = false;
+      this.schedule();
+      this.message();
+    }
+  }
+
+  tearDown() {
+    this.disable();
+
+    if (this.frame !== null) {
+      cancelAnimationFrame(this.frame);
+    }
+
+    this.frame = null;
+
+    if (this.layer && !this.layer.destroyed) {
+      this.layer.destroy({ children: true });
+    }
+
+    this.layer = this.art = this.preview = null;
+  }
+}
+
+export const atlasBuilder = new Builder();
+
+// Add the builder button to the native toolbar.
+
+Hooks.on("getSceneControlButtons", controls => {
+  if (!controls.tokens?.tools) return;
+
+  const tools = controls.tokens.tools;
+
+  tools.worldAtlasBuilder = {
+    name: "worldAtlasBuilder",
+    title: "World Atlas - Builder",
+    icon: "fa-solid fa-hammer",
+
+    order: Math.max(
+      0,
+      ...Object.values(tools).map(
+        t => Number(t.order) || 0
+      )
+    ) + 1,
+
+    visible:
+      !!game.user?.isGM &&
+      (!canvas.scene || canvas.scene.name === "World"),
+
+    control: false,
+    interaction: false,
+    creation: false,
+
+    onChange: (_event, active) =>
+      active
+        ? atlasBuilder.enable()
+        : atlasBuilder.disable()
+  };
+});
+
+// Mount after the main World Atlas has loaded.
+
+Hooks.on("worldAtlasMounted", atlas => {
+  try {
+    atlasBuilder.mount(atlas);
+  } catch (error) {
+
+    console.error(
+      "World Atlas Builder: could not mount",
+      error
+    );
+
+    ui.notifications.error(
+      "Atlas Builder could not mount; the world renderer is unchanged."
+    );
+  }
+});
+
+Hooks.on("canvasPan", () =>
+  atlasBuilder.schedule()
+);
+
+Hooks.on("canvasTearDown", () =>
+  atlasBuilder.tearDown()
+);
+
+for (const event of [
+  "createWall",
+  "updateWall",
+  "deleteWall",
+  "createDrawing",
+  "updateDrawing",
+  "deleteDrawing"
+]) {
+  Hooks.on(event, doc => {
+    if (doc.parent?.id === canvas.scene?.id) {
+      atlasBuilder.schedule();
+    }
+  });
+}

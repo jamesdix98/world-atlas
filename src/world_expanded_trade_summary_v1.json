@@ -1,0 +1,90 @@
+{
+  "new_regional_routes": 18,
+  "new_coastal_routes": 30,
+  "old_routes_retained": 140,
+  "unfilled_contracts": [
+    {
+      "nations": [
+        3,
+        7
+      ],
+      "requested": 2,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        4,
+        7
+      ],
+      "requested": 2,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        5,
+        7
+      ],
+      "requested": 3,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        6,
+        7
+      ],
+      "requested": 3,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        7,
+        8
+      ],
+      "requested": 3,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        7,
+        9
+      ],
+      "requested": 2,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        8,
+        10
+      ],
+      "requested": 3,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        1,
+        10
+      ],
+      "requested": 2,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    },
+    {
+      "nations": [
+        1,
+        7
+      ],
+      "requested": 2,
+      "added": 0,
+      "reason": "existing links, inaccessible approaches or hazard screen limited additions"
+    }
+  ],
+  "safety": "Each newly generated direction sampled against sea-only mask, fixed smoke/void, northern exclusion, closed southern strait and Deadlands standoff. Existing convoys retained exactly.",
+  "traffic_model": "Qualitative proposed regular freight and local feeder services; no invented ship counts."
+}
